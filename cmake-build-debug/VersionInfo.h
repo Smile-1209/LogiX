@@ -1,0 +1,7 @@
+#ifndef VERSIONINFO_H
+#define VERSIONINFO_H
+
+#define BUILD_TIMESTAMP "2026-03-31T11:42:50Z"
+#define CLIENT_VERSION  "1.3.13"
+
+#endif /* VERSIONINFO_H */

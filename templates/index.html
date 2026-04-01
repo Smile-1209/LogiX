@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unitree LiDAR Web Console</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Socket.IO Client -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.1/socket.io.js"></script>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #34d399;
+            --font-ui: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top right, #1e293b, var(--bg-color));
+            color: var(--text-main);
+            font-family: var(--font-ui);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(11, 15, 25, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-badge {
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .status-badge.disconnected {
+            background: rgba(248, 113, 113, 0.1);
+            color: #f87171;
+            border-color: rgba(248, 113, 113, 0.2);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 10px var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+        
+        .status-badge.disconnected .status-dot {
+            background: #f87171;
+            box-shadow: 0 0 10px #f87171;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+
+        /* Main Content Container */
+        .container {
+            display: flex;
+            gap: 24px;
+            padding: 32px 40px;
+            flex-grow: 1;
+            max-height: calc(100vh - 85px);
+            box-sizing: border-box;
+        }
+
+        /* Terminal Boxes */
+        .terminal-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: relative;
+        }
+
+        .terminal-header {
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .terminal-header .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-clear {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-ui);
+        }
+
+        .btn-clear:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .terminal-content {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #f1f5f9;
+            scroll-behavior: smooth;
+        }
+
+        /* Scrollbar Styling */
+        .terminal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        .terminal-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .terminal-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+        }
+        .terminal-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Log Entry Styling */
+        .log-entry {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timestamp {
+            color: #64748b;
+            font-size: 0.75rem;
+            margin-right: 8px;
+        }
+
+        .label-imu { color: #f472b6; font-weight: 700; margin-right: 8px; }
+        .label-scan { color: #38bdf8; font-weight: 700; margin-right: 8px; }
+
+        .data-key { color: var(--text-muted); }
+        .data-value { color: #cbd5e1; }
+        .data-highlight { color: #fde047; } /* for numbers like stamp/uuid */
+        
+        .json-block {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.8rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>
+            <span style="color: var(--accent-blue)">Unitree</span> LiDAR Real-time Console
+        </h1>
+        <div class="status-badge disconnected" id="connection-status">
+            <div class="status-dot"></div>
+            <span id="status-text">Disconnected</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- IMU Terminal -->
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <div>IMU Stream</div>
+                <div class="actions">
+                    <button class="btn-clear" onclick="clearConsole('console-imu')">Clear</button>
+                </div>
+            </div>
+            <div class="terminal-content" id="console-imu">
+                <div style="color: var(--text-muted); font-style: italic;">Awaiting IMU data...</div>
+            </div>
+        </div>
+
+        <!-- Scan Terminal -->
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <div>Point Cloud / Scan Stream</div>
+                <div class="actions">
+                    <button class="btn-clear" onclick="clearConsole('console-scan')">Clear</button>
+                </div>
+            </div>
+            <div class="terminal-content" id="console-scan">
+                <div style="color: var(--text-muted); font-style: italic;">Awaiting Scan data...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+
+        const statusBadge = document.getElementById('connection-status');
+        const statusText = document.getElementById('status-text');
+        const consoleImu = document.getElementById('console-imu');
+        const consoleScan = document.getElementById('console-scan');
+
+        // Track line counts to prevent memory leaks from infinite scrolling
+        let imuCount = 0;
+        let scanCount = 0;
+        const MAX_LINES = 100;
+
+        // Determine current time format
+        function getTimestamp() {
+            const now = new Date();
+            return now.toTimeString().split(' ')[0] + '.' + now.getMilliseconds().toString().padStart(3, '0');
+        }
+
+        // Connection Events
+        socket.on('connect', () => {
+            statusBadge.classList.remove('disconnected');
+            statusText.innerText = 'Connected via WebSocket';
+            console.log("%c[System] Connected to WebSocket Server", "color: #34d399; font-weight: bold;");
+        });
+
+        socket.on('disconnect', () => {
+            statusBadge.classList.add('disconnected');
+            statusText.innerText = 'Disconnected';
+            console.warn("[System] Disconnected from WebSocket Server");
+        });
+
+        // Function to clear terminals
+        window.clearConsole = (id) => {
+            document.getElementById(id).innerHTML = '';
+            if(id === 'console-imu') imuCount = 0;
+            if(id === 'console-scan') scanCount = 0;
+        };
+
+        // Reusable function to append structured log entries
+        function appendLog(terminalEl, type, data, countObj, labelClass) {
+            // Remove initial placeholder if present
+            if (terminalEl.innerText.includes('Awaiting')) {
+                terminalEl.innerHTML = '';
+            }
+
+            // Create log entry div
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+
+            const summary = document.createElement('div');
+            summary.innerHTML = `<span class="timestamp">[${getTimestamp()}]</span> <span class="${labelClass}">[${type}]</span> stamp=<span class="data-highlight">${data.stamp.toFixed(3)}</span> id=<span class="data-highlight">${data.id}</span>`;
+            
+            const jsonBlock = document.createElement('div');
+            jsonBlock.className = 'json-block';
+            
+            // Format JSON nicely, omitting huge arrays if necessary (already reduced to 5 in python though)
+            jsonBlock.innerText = JSON.stringify(data, null, 2);
+
+            entry.appendChild(summary);
+            entry.appendChild(jsonBlock);
+
+            terminalEl.appendChild(entry);
+            
+            // Auto scroll to bottom
+            terminalEl.scrollTop = terminalEl.scrollHeight;
+
+            return countObj + 1;
+        }
+
+        // Receive Batched Data (every 5 seconds, max 5 per type)
+        socket.on('mqtt_batch', (payload) => {
+            const imuTotal = payload.imu_total;
+            const scanTotal = payload.scan_total;
+            console.log(`%c[Batch] IMU: ${imuTotal}개, SCAN: ${scanTotal}개 수신`, "color: #38bdf8; font-weight: bold;");
+
+            // --- IMU ---
+            if (payload.imu_messages.length > 0) {
+                // Remove placeholder
+                if (consoleImu.innerText.includes('Awaiting')) consoleImu.innerHTML = '';
+
+                // Show batch summary header
+                const header = document.createElement('div');
+                header.className = 'log-entry';
+                header.innerHTML = `<span class="timestamp">[${getTimestamp()}]</span> <span class="label-imu">[BATCH]</span> 최근 5초간 IMU <span class="data-highlight">${imuTotal}</span>건 수신 (최근 ${payload.imu_messages.length}건 표시)`;
+                consoleImu.appendChild(header);
+                imuCount++;
+
+                payload.imu_messages.forEach((data) => {
+                    console.log(`[MQTT → Web] IMU:`, data);
+                    imuCount = appendLog(consoleImu, 'IMU', data, imuCount, 'label-imu');
+                });
+
+                // Trim old entries
+                while (imuCount > MAX_LINES) {
+                    consoleImu.removeChild(consoleImu.firstChild);
+                    imuCount--;
+                }
+                consoleImu.scrollTop = consoleImu.scrollHeight;
+            }
+
+            // --- SCAN ---
+            if (payload.scan_messages.length > 0) {
+                if (consoleScan.innerText.includes('Awaiting')) consoleScan.innerHTML = '';
+
+                const header = document.createElement('div');
+                header.className = 'log-entry';
+                header.innerHTML = `<span class="timestamp">[${getTimestamp()}]</span> <span class="label-scan">[BATCH]</span> 최근 5초간 SCAN <span class="data-highlight">${scanTotal}</span>건 수신 (최근 ${payload.scan_messages.length}건 표시)`;
+                consoleScan.appendChild(header);
+                scanCount++;
+
+                payload.scan_messages.forEach((data) => {
+                    console.log(`[MQTT → Web] SCAN:`, data);
+                    scanCount = appendLog(consoleScan, 'SCAN', data, scanCount, 'label-scan');
+                });
+
+                while (scanCount > MAX_LINES) {
+                    consoleScan.removeChild(consoleScan.firstChild);
+                    scanCount--;
+                }
+                consoleScan.scrollTop = consoleScan.scrollHeight;
+            }
+        });
+    </script>
+
+</body>
+</html>

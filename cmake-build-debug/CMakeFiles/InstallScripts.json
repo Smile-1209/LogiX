@@ -1,0 +1,13 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/cmake_install.cmake",
+		"C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/cmake_install.cmake",
+		"C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/cmake_install.cmake",
+		"C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/cmake_install.cmake",
+		"C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/cmake_install.cmake",
+		"C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/mqtt/cmake_install.cmake",
+		"C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/cmake/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
