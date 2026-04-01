@@ -314,12 +314,16 @@
                 <button class="btn danger" id="btn-clear">Clear 맵</button>
             </div>
             
-            <div class="hud-actions" style="margin-top: 8px;">
-                <button class="btn" id="btn-set-roi" style="border-color: #fbbf24; color: #fbbf24;">8점 구역지정</button>
-                <button class="btn" id="btn-clear-roi">구역 해제</button>
+            <div class="hud-actions" style="margin-top: 15px;">
+                <button class="btn" id="btn-set-warehouse" style="border-color: #00ffff; color: #00ffff;">작업구역 설정 (8점)</button>
+                <button class="btn" id="btn-clear-warehouse">작업구역 해제</button>
             </div>
-            <div id="roi-status-text" style="font-size: 11px; color: #fbbf24; margin-top: 5px; font-weight: bold; display:none;">
-                마우스로 포인트클라우드를 8번 클릭하세요 (0/8)
+            <div class="hud-actions" style="margin-top: 8px;">
+                <button class="btn" id="btn-set-danger" style="border-color: #ef4444; color: #ef4444;">위험구역 설정 (4점)</button>
+                <button class="btn" id="btn-clear-danger">위험구역 해제</button>
+            </div>
+            <div id="roi-status-text" style="font-size: 11px; color: #00ffff; margin-top: 5px; font-weight: bold; display:none;">
+                준비됨
             </div>
         </div>
         <div class="hud-toggle-btn" id="btn-toggle-hud" title="메뉴 접기/펴기">&#9664;</div>
@@ -440,141 +444,147 @@
         raycaster.params.Points.threshold = 0.5; // 좀 넉넉하게 클릭 가능하게 설정
         const mouseObj = new THREE.Vector2();
         
-        let roiSelecting = false;
-        let roiEnabled = false;
-        let roiPoints = [];
-        let roiMarkers = [];
-        let roiSavedCameraState = null;
+        let warehouseSelecting = false;
+        let warehouseEnabled = false;
+        let warehousePoints = [];
+        let warehouseMarkers = [];
+        let warehouseSavedCameraState = null;
         
-        // OBB (Oriented Bounding Box) 데이터
-        let roiOBB = {
-            centerX: 0, centerZ: 0,   // XZ 평면 중심
-            cosA: 1, sinA: 0,          // 월드 -> 로컬 회전용 cos/sin
-            angle: 0,
-            localMinX: 0, localMaxX: 0,
-            localMinY: 0, localMaxY: 0,
-            localMinZ: 0, localMaxZ: 0
+        let warehouseOBB = {
+            centerX: 0, centerZ: 0, cosA: 1, sinA: 0, angle: 0,
+            localMinX: 0, localMaxX: 0, localMinY: 0, localMaxY: 0, localMinZ: 0, localMaxZ: 0
         };
-        
-        // OBB 시각화용 와이어프레임 박스
-        const obbGeo = new THREE.BoxGeometry(1, 1, 1);
-        const obbEdges = new THREE.EdgesGeometry(obbGeo);
-        const obbLine = new THREE.LineSegments(obbEdges, new THREE.LineBasicMaterial({ color: 0x00ffff, linewidth: 2 }));
-        obbLine.visible = false;
-        scene.add(obbLine);
+
+        const warehouseLine = new THREE.LineSegments(
+            new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
+            new THREE.LineBasicMaterial({ color: 0x00ffff, linewidth: 2 })
+        );
+        warehouseLine.visible = false;
+        scene.add(warehouseLine);
+
+        // --- 위험구역 (Danger Zone) ---
+        let dangerSelecting = false;
+        let dangerEnabled = false;
+        let dangerPoints = [];
+        let dangerMarkers = [];
+        let dangerOBB = {
+            centerX: 0, centerZ: 0, cosA: 1, sinA: 0, angle: 0,
+            localMinX: 0, localMaxX: 0, localMinY: 0, localMaxY: 0, localMinZ: 0, localMaxZ: 0
+        };
+        const dangerLine = new THREE.Mesh(
+            new THREE.BoxGeometry(1, 1, 1),
+            new THREE.MeshBasicMaterial({ color: 0xff0000, wireframe: true, transparent: true, opacity: 0.8 })
+        );
+        dangerLine.visible = false;
+        scene.add(dangerLine);
+
+        // --- 가이드 메쉬 ---
+        const warehouseGuideMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1, 1, 1),
+            new THREE.MeshBasicMaterial({ color: 0x00ffff, transparent: true, opacity: 0.1, visible: false })
+        );
+        scene.add(warehouseGuideMesh);
+
+        let dangerClickCount = 0;
+        let dangerP1Local = null;
 
         container.addEventListener('click', (e) => {
-            if (!roiSelecting) return;
-            
+            if (!warehouseSelecting && !dangerSelecting) return;
             const rect = container.getBoundingClientRect();
             mouseObj.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
             mouseObj.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
             raycaster.setFromCamera(mouseObj, camera);
             
-            // 포인트클라우드(점)와 충돌 체크
-            const intersects = raycaster.intersectObject(pointCloud);
-            
-            if (intersects.length > 0) {
-                const pt = intersects[0].point;
-                roiPoints.push(pt.clone());
-                
-                // 마커 추가
-                const sphereGeo = new THREE.SphereGeometry(0.3, 16, 16);
-                const sphereMat = new THREE.MeshBasicMaterial({ color: 0xff00b7 });
-                const marker = new THREE.Mesh(sphereGeo, sphereMat);
-                marker.position.copy(pt);
-                scene.add(marker);
-                roiMarkers.push(marker);
+            if (warehouseSelecting) {
+                const intersects = raycaster.intersectObjects([pointCloud, groundPlane]);
+                if (intersects.length > 0) {
+                    const pt = intersects[0].point;
+                    let statusEl = document.getElementById('roi-status-text');
+                    warehousePoints.push(pt.clone());
+                    const m = new THREE.Mesh(new THREE.SphereGeometry(0.3), new THREE.MeshBasicMaterial({ color: 0x00ffff }));
+                    m.position.copy(pt); scene.add(m); warehouseMarkers.push(m);
+                    if (warehousePoints.length === 1) statusEl.textContent = '창고 방향(벽면) 2번째 점 클릭...';
+                    else if (warehousePoints.length === 4) {
+                        smoothCameraMove(new THREE.Vector3(0, -60, 0), new THREE.Vector3(0, 0, 0), 1800);
+                        statusEl.textContent = '바닥 4번 더 클릭...';
+                    } else statusEl.textContent = `창고 지점 (${warehousePoints.length}/8)`;
 
-                let statusEl = document.getElementById('roi-status-text');
-                
-                if (roiPoints.length === 1) {
-                    statusEl.textContent = `창고 방향(벽면)을 정하기 위해 다음 점을 클릭하세요 (1/8)`;
-                } else if (roiPoints.length === 4) {
-                    // Google Earth style: Huge swing with 1.8s duration
-                    smoothCameraMove(new THREE.Vector3(0, -60, 0), new THREE.Vector3(0, 0, 0), 1800);
-                    statusEl.textContent = `바텀-업 시점: 바닥 모서리 4곳을 자유롭게 클릭하세요 (${roiPoints.length}/8)`;
-                } else {
-                    statusEl.textContent = `마우스로 포인트클라우드를 클릭하세요 (${roiPoints.length}/8)`;
-                }
-                console.log(`[ROI] Point ${roiPoints.length} Selected:`, pt);
-
-                if (roiPoints.length === 8) {
-                    // =====================================================
-                    // [정밀 OBB 계산: 첫 2개 점으로 방향 결정]
-                    // =====================================================
-                    const p1 = roiPoints[0];
-                    const p2 = roiPoints[1];
-                    
-                    // XZ 평면에서의 방향 각도 (첫 2개 점)
-                    const angle = Math.atan2(p2.z - p1.z, p2.x - p1.x);
-
-                    // 로컬 프레임용 회전 (역회전)
-                    const cosA = Math.cos(-angle), sinA = Math.sin(-angle);
-                    
-                    // 8개 점의 중심 (XZ 평면)
-                    const cx = roiPoints.reduce((s,p) => s+p.x, 0) / 8;
-                    const cz = roiPoints.reduce((s,p) => s+p.z, 0) / 8;
-
-                    // 모든 점을 로컬 프레임으로 변환하여 완벽한 Min/Max 추출
-                    let lMinX = Infinity, lMaxX = -Infinity;
-                    let lMinY = Infinity, lMaxY = -Infinity;
-                    let lMinZ = Infinity, lMaxZ = -Infinity;
-                    roiPoints.forEach(p => {
-                        const dx = p.x - cx, dz = p.z - cz;
-                        const lx = dx * cosA - dz * sinA;
-                        const lz = dx * sinA + dz * cosA;
-                        lMinX = Math.min(lMinX, lx); lMaxX = Math.max(lMaxX, lx);
-                        lMinY = Math.min(lMinY, p.y); lMaxY = Math.max(lMaxY, p.y);
-                        lMinZ = Math.min(lMinZ, lz); lMaxZ = Math.max(lMaxZ, lz);
-                    });
-
-                    // OBB 데이터 저장 (필터용)
-                    roiOBB = { 
-                        centerX: cx, centerZ: cz, angle, cosA, sinA,
-                        localMinX: lMinX, localMaxX: lMaxX,
-                        localMinY: lMinY, localMaxY: lMaxY,
-                        localMinZ: lMinZ, localMaxZ: lMaxZ 
-                    };
-
-                    // 시각화: 로컬 박스 중심을 월드로 복원
-                    const localCX = (lMinX + lMaxX) / 2;
-                    const localCY = (lMinY + lMaxY) / 2;
-                    const localCZ = (lMinZ + lMaxZ) / 2;
-                    const cosP = Math.cos(angle), sinP = Math.sin(angle);
-                    const worldCX = cx + localCX * cosP - localCZ * sinP;
-                    const worldCZ = cz + localCX * sinP + localCZ * cosP;
-
-                    obbLine.position.set(worldCX, localCY, worldCZ);
-                    obbLine.scale.set(lMaxX - lMinX, lMaxY - lMinY, lMaxZ - lMinZ);
-                    obbLine.rotation.y = -angle; // THREE.js Y축 회전 부호
-                    obbLine.visible = true;
-                    
-                    roiEnabled = true;
-                    roiSelecting = false;
-                    // 원래 마우스 매핑 복원
-                    controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
-                    // 카메라 복구 (애니메이션)
-                    if (roiSavedCameraState) {
-                        smoothCameraMove(roiSavedCameraState.position, roiSavedCameraState.target);
-                        roiSavedCameraState = null;
+                    if (warehousePoints.length === 8) {
+                        const p1 = warehousePoints[0], p2 = warehousePoints[1];
+                        const angle = Math.atan2(p2.z - p1.z, p2.x - p1.x);
+                        const cosA = Math.cos(-angle), sinA = Math.sin(-angle);
+                        const avgCX = warehousePoints.reduce((s,p)=>s+p.x,0)/8, avgCZ = warehousePoints.reduce((s,p)=>s+p.z,0)/8;
+                        let lMinX=Infinity,lMaxX=-Infinity,lMinY=Infinity,lMaxY=-Infinity,lMinZ=Infinity,lMaxZ=-Infinity;
+                        warehousePoints.forEach(p=>{
+                            const dx=p.x-avgCX, dz=p.z-avgCZ;
+                            const lx=dx*cosA - dz*sinA, lz=dx*sinA + dz*cosA;
+                            lMinX=Math.min(lMinX,lx); lMaxX=Math.max(lMaxX,lx);
+                            lMinY=Math.min(lMinY,p.y); lMaxY=Math.max(lMaxY,p.y);
+                            lMinZ=Math.min(lMinZ,lz); lMaxZ=Math.max(lMaxZ,lz);
+                        });
+                        const lCX=(lMinX+lMaxX)/2, lCY=(lMinY+lMaxY)/2, lCZ=(lMinZ+lMaxZ)/2;
+                        const geoCX = avgCX + lCX*Math.cos(angle) - lCZ*Math.sin(angle);
+                        const geoCZ = avgCZ + lCX*Math.sin(angle) + lCZ*Math.cos(angle);
+                        const w = lMaxX-lMinX, h = lMaxY-lMinY, d = lMaxZ-lMinZ;
+                        warehouseOBB = { centerX:geoCX, centerZ:geoCZ, angle, cosA, sinA, localMinX:-w/2, localMaxX:w/2, localMinY:-h/2, localMaxY:h/2, localMinZ:-d/2, localMaxZ:d/2 };
+                        warehouseLine.position.set(geoCX, lCY, geoCZ); warehouseLine.scale.set(w, h, d); warehouseLine.rotation.y = -angle; warehouseLine.visible = true;
+                        warehouseGuideMesh.position.copy(warehouseLine.position); warehouseGuideMesh.scale.copy(warehouseLine.scale); warehouseGuideMesh.rotation.copy(warehouseLine.rotation);
+                        warehouseEnabled = true; warehouseSelecting = false; controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+                        if (warehouseSavedCameraState) { smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target); warehouseSavedCameraState = null; }
+                        statusEl.textContent = '작업구역 설정 완료. 위험구역 2지점 클릭.'; statusEl.style.color = '#34d399'; clearPoints();
                     }
-
-                    statusEl.textContent = `구역 설정 완료 (8/8) — 기존 맵 클리어 후 필터링 시작`;
-                    statusEl.style.color = '#34d399';
-                    
-                    // 기존 포인트 전부 클리어 → 필터링된 데이터만 새로 쌓임
-                    clearPoints();
-                    batchesReceived = 0;
-                    document.getElementById('total-points').textContent = '0';
-                    document.getElementById('batch-count').textContent = '0';
-                    document.getElementById('last-batch-pts').textContent = '0';
-                    
-                    console.log("[ROI] OBB Created. Angle:", (angle * 180 / Math.PI).toFixed(1), "deg");
+                }
+            } else if (dangerSelecting) {
+                const intersects = raycaster.intersectObject(warehouseGuideMesh);
+                if (intersects.length > 0) {
+                    const localPt = warehouseGuideMesh.worldToLocal(intersects[0].point.clone());
+                    localPt.x = THREE.MathUtils.clamp(localPt.x, -0.5, 0.5);
+                    localPt.z = THREE.MathUtils.clamp(localPt.z, -0.5, 0.5);
+                    if (dangerClickCount === 0) {
+                        dangerP1Local = localPt.clone(); dangerClickCount = 1;
+                        document.getElementById('roi-status-text').textContent = '반대편 점 클릭 (1/2)';
+                        const m = new THREE.Mesh(new THREE.SphereGeometry(0.3), new THREE.MeshBasicMaterial({ color: 0xff0000 }));
+                        m.position.copy(intersects[0].point); scene.add(m); dangerMarkers.push(m);
+                    } else {
+                        const lMinX = Math.min(dangerP1Local.x, localPt.x)*warehouseGuideMesh.scale.x;
+                        const lMaxX = Math.max(dangerP1Local.x, localPt.x)*warehouseGuideMesh.scale.x;
+                        const lMinZ = Math.min(dangerP1Local.z, localPt.z)*warehouseGuideMesh.scale.z;
+                        const lMaxZ = Math.max(dangerP1Local.z, localPt.z)*warehouseGuideMesh.scale.z;
+                        const w = warehouseOBB;
+                        dangerOBB = { centerX:w.centerX, centerZ:w.centerZ, angle:w.angle, cosA:w.cosA, sinA:w.sinA, localMinX:lMinX, localMaxX:lMaxX, localMinY:w.localMinY, localMaxY:w.localMaxY, localMinZ:lMinZ, localMaxZ:lMaxZ };
+                        const lAvgX=(lMinX+lMaxX)/2, lAvgZ=(lMinZ+lMaxZ)/2;
+                        const worldPos = warehouseGuideMesh.localToWorld(new THREE.Vector3(lAvgX/warehouseGuideMesh.scale.x, 0, lAvgZ/warehouseGuideMesh.scale.z));
+                        dangerLine.position.set(worldPos.x, warehouseGuideMesh.position.y, worldPos.z); dangerLine.scale.set(lMaxX-lMinX, warehouseGuideMesh.scale.y, lMaxZ-lMinZ); dangerLine.rotation.copy(warehouseGuideMesh.rotation); dangerLine.visible = true;
+                        dangerEnabled = true; dangerSelecting = false; dangerClickCount = 0; warehouseGuideMesh.visible = false;
+                        controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+                        document.getElementById('roi-status-text').textContent = '위험구역 설정 완료.'; document.getElementById('roi-status-text').style.color = '#ef4444';
+                        if (warehouseSavedCameraState) { smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target); warehouseSavedCameraState = null; }
+                        clearPoints();
+                    }
                 }
             }
         });
-        let imuOffsetQuat = new THREE.Quaternion(); // 관성 측정 장치 오프셋
+
+        container.addEventListener('mousemove', (e) => {
+            if (dangerSelecting && dangerClickCount === 1) {
+                const rect = container.getBoundingClientRect();
+                mouseObj.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                mouseObj.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                raycaster.setFromCamera(mouseObj, camera);
+                const intersects = raycaster.intersectObject(warehouseGuideMesh);
+                if (intersects.length > 0) {
+                    const localPt = warehouseGuideMesh.worldToLocal(intersects[0].point.clone());
+                    localPt.x = THREE.MathUtils.clamp(localPt.x, -0.5, 0.5); localPt.z = THREE.MathUtils.clamp(localPt.z, -0.5, 0.5);
+                    const lMinX = Math.min(dangerP1Local.x, localPt.x)*warehouseGuideMesh.scale.x, lMaxX = Math.max(dangerP1Local.x, localPt.x)*warehouseGuideMesh.scale.x;
+                    const lMinZ = Math.min(dangerP1Local.z, localPt.z)*warehouseGuideMesh.scale.z, lMaxZ = Math.max(dangerP1Local.z, localPt.z)*warehouseGuideMesh.scale.z;
+                    const lAvgX=(lMinX+lMaxX)/2, lAvgZ=(lMinZ+lMaxZ)/2;
+                    const worldPos = warehouseGuideMesh.localToWorld(new THREE.Vector3(lAvgX/warehouseGuideMesh.scale.x, 0, lAvgZ/warehouseGuideMesh.scale.z));
+                    dangerLine.position.set(worldPos.x, warehouseGuideMesh.position.y, worldPos.z); dangerLine.scale.set(lMaxX-lMinX||0.01, warehouseGuideMesh.scale.y, lMaxZ-lMinZ||0.01); dangerLine.rotation.copy(warehouseGuideMesh.rotation); dangerLine.visible = true;
+                }
+            }
+        });
+
+\n\n        let imuOffsetQuat = new THREE.Quaternion(); // 관성 측정 장치 오프셋
         
         // Odometry Variables
         let currentPos = new THREE.Vector3(0, 0, 0);
@@ -658,16 +668,32 @@
                     let finalY = lz * flipY; 
                     let finalZ = ly * -1 * flipZ;
 
-                    // OBB (Oriented Bounding Box) Verification
-                    if (roiEnabled) {
-                        const dx = finalX - roiOBB.centerX;
-                        const dz = finalZ - roiOBB.centerZ;
-                        const lx = dx * roiOBB.cosA - dz * roiOBB.sinA;
-                        const lz = dx * roiOBB.sinA + dz * roiOBB.cosA;
-                        if (lx < roiOBB.localMinX || lx > roiOBB.localMaxX ||
-                            finalY < roiOBB.localMinY || finalY > roiOBB.localMaxY ||
-                            lz < roiOBB.localMinZ || lz > roiOBB.localMaxZ) {
-                            return; // 구역 밖 포인트 제거
+                    // 1단계: 작업구역(Warehouse Area) 필터링
+                    if (warehouseEnabled) {
+                        const dx = finalX - warehouseOBB.centerX;
+                        const dz = finalZ - warehouseOBB.centerZ;
+                        const lx = dx * warehouseOBB.cosA - dz * warehouseOBB.sinA;
+                        const lz = dx * warehouseOBB.sinA + dz * warehouseOBB.cosA;
+
+                        if (lx < warehouseOBB.localMinX || lx > warehouseOBB.localMaxX ||
+                            finalY < warehouseOBB.localMinY || finalY > warehouseOBB.localMaxY ||
+                            lz < warehouseOBB.localMinZ || lz > warehouseOBB.localMaxZ) {
+                            return; // 창고 밖이면 버림
+                        }
+                    }
+
+                    // 2단계: 위험구역(Danger Zone) 체크
+                    let isDanger = false;
+                    if (dangerEnabled) {
+                        const ddx = finalX - dangerOBB.centerX;
+                        const ddz = finalZ - dangerOBB.centerZ;
+                        const dlx = ddx * dangerOBB.cosA - ddz * dangerOBB.sinA;
+                        const dlz = ddx * dangerOBB.sinA + ddz * dangerOBB.cosA;
+
+                        if (dlx >= dangerOBB.localMinX && dlx <= dangerOBB.localMaxX &&
+                            finalY >= dangerOBB.localMinY && finalY <= dangerOBB.localMaxY &&
+                            dlz >= dangerOBB.localMinZ && dlz <= dangerOBB.localMaxZ) {
+                            isDanger = true;
                         }
                     }
 
@@ -679,10 +705,17 @@
                     if (finalY < zMin) zMin = finalY;
                     if (finalY > zMax) zMax = finalY;
 
-                    const c = heightToColor(finalY, zMin, zMax);
-                    colors[idx]     = c.r;
-                    colors[idx + 1] = c.g;
-                    colors[idx + 2] = c.b;
+                    if (isDanger) {
+                        // 위험구역 포인트는 강렬한 빨간색으로 고정
+                        colors[idx]     = 1.0;
+                        colors[idx + 1] = 0.0;
+                        colors[idx + 2] = 0.0;
+                    } else {
+                        const c = heightToColor(finalY, zMin, zMax);
+                        colors[idx]     = c.r;
+                        colors[idx + 1] = c.g;
+                        colors[idx + 2] = c.b;
+                    }
 
                     writeIdx++;
                 });
@@ -804,59 +837,93 @@
             document.getElementById('last-batch-pts').textContent = '0';
         });
 
-        document.getElementById('btn-set-roi').addEventListener('click', () => {
-            // 초기화
-            roiPoints = [];
-            roiMarkers.forEach(m => scene.remove(m));
-            roiMarkers = [];
-            obbLine.visible = false;
-            roiEnabled = false;
+        // =====================================================
+        // WAREHOUSE AREA & DANGER ZONE BUTTONS
+        // =====================================================
+        document.getElementById('btn-set-warehouse').addEventListener('click', () => {
+            warehousePoints = [];
+            warehouseMarkers.forEach(m => scene.remove(m));
+            warehouseMarkers = [];
+            warehouseLine.visible = false;
+            warehouseEnabled = false;
 
-            roiSelecting = true;
+            warehouseSelecting = true;
+            dangerSelecting = false;
             
-            // 현재 카메라 상태 저장
-            roiSavedCameraState = {
-                position: camera.position.clone(),
-                target: controls.target.clone()
-            };
-
-            // 탑-다운 시점으로 변경 (애니메이션)
+            warehouseSavedCameraState = { position: camera.position.clone(), target: controls.target.clone() };
             smoothCameraMove(new THREE.Vector3(0, 60, 0), new THREE.Vector3(0, 0, 0));
 
-            // 왼클릭은 포인트 선택용으로 비우고, 휠(가운데) 버튼으로 회전
             controls.mouseButtons.LEFT = null;
             controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE;
             container.style.cursor = 'crosshair';
             
             let statusEl = document.getElementById('roi-status-text');
             statusEl.style.display = 'block';
-            statusEl.style.color = '#fbbf24';
-            statusEl.textContent = `탑-다운 시점: 창고 벽면을 따라 첫 2개 점을 클릭하세요 (0/8)`;
-            console.log("[ROI] Started 8-Point Selection Mode (Auto View)");
+            statusEl.style.color = '#00ffff';
+            statusEl.textContent = `탑-다운 시점: 바닥 그리드나 포인트클라우드를 클릭하세요 (0/8)`;
+            console.log("[Warehouse] Started 8-Point Selection Mode");
         });
 
-        document.getElementById('btn-clear-roi').addEventListener('click', () => {
-            if (roiSelecting && roiSavedCameraState) {
-                // 선택 중 취소 시 카메라 복구 (애니메이션)
-                smoothCameraMove(roiSavedCameraState.position, roiSavedCameraState.target);
-                roiSavedCameraState = null;
+        document.getElementById('btn-clear-warehouse').addEventListener('click', () => {
+            if (warehouseSelecting && warehouseSavedCameraState) {
+                smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target);
+                warehouseSavedCameraState = null;
             }
-
-            roiSelecting = false;
-            roiEnabled = false;
-            roiHelper.visible = false;
-            
-            roiPoints = [];
-            roiMarkers.forEach(m => scene.remove(m));
-            roiMarkers = [];
-            obbLine.visible = false;
-            
-            // 원래 마우스 매핑 복원
-            controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
-            controls.mouseButtons.MIDDLE = THREE.MOUSE.DOLLY;
-            container.style.cursor = 'default';
+            warehouseSelecting = false;
+            warehouseEnabled = false;
+            warehouseLine.visible = false;
+            warehouseMarkers.forEach(m => scene.remove(m));
+            warehouseMarkers = [];
             document.getElementById('roi-status-text').style.display = 'none';
-            console.log("[ROI] Selection Cleared.");
+            controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+            container.style.cursor = 'default';
+        });
+
+        document.getElementById('btn-set-danger').addEventListener('click', () => {
+            if (!warehouseEnabled) {
+                alert("위험구역을 설정하려면 먼저 [작업구역 설정]을 완료해야 합니다.");
+                return;
+            }
+            dangerPoints = [];
+            dangerMarkers.forEach(m => scene.remove(m));
+            dangerMarkers = [];
+            dangerLine.visible = false;
+            dangerEnabled = false;
+
+            dangerSelecting = true;
+            warehouseSelecting = false;
+            
+            // 작업구역 박스 표면 활성화
+            warehouseGuideMesh.visible = true;
+            warehouseGuideMesh.material.opacity = 0.2;
+
+            warehouseSavedCameraState = { position: camera.position.clone(), target: controls.target.clone() };
+            smoothCameraMove(new THREE.Vector3(0, -60, 0), new THREE.Vector3(0, 0, 0));
+
+            controls.mouseButtons.LEFT = null;
+            controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE;
+            
+            let statusEl = document.getElementById('roi-status-text');
+            statusEl.style.display = 'block';
+            statusEl.style.color = '#ef4444';
+            statusEl.textContent = `창고 바닥면(또는 면)을 클릭한 채로 드래그하여 위험구역 확장...`;
+            console.log("[DangerZone] Started Drag-on-Surface Mode");
+        });
+
+        document.getElementById('btn-clear-danger').addEventListener('click', () => {
+            if (dangerSelecting && warehouseSavedCameraState) {
+                smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target);
+                warehouseSavedCameraState = null;
+            }
+            dangerSelecting = false;
+            dangerEnabled = false;
+            dangerLine.visible = false;
+            warehouseGuideMesh.visible = false; // 가이드 숨김
+            dangerMarkers.forEach(m => scene.remove(m));
+            dangerMarkers = [];
+            document.getElementById('roi-status-text').style.display = 'none';
+            controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+            container.style.cursor = 'default';
         });
 
         document.getElementById('btn-top').addEventListener('click', () => {
