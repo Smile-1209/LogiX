@@ -46,3 +46,5 @@
 3326	6091	7966605745098026	CMakeFiles/LiDAR_test.dir/unlidar_publisher_mqtt.cpp.obj	e475ae026de16767
 5999	6685	7966605771825196	_deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a	b989ebbd0997d41b
 6686	7212	7966605778667149	LiDAR_test.exe	fa063d0c7286a435
+15	1463	7970040520921052	CMakeFiles/LiDAR_test.dir/unlidar_publisher_mqtt.cpp.obj	e475ae026de16767
+1464	2334	7970040535423695	LiDAR_test.exe	fa063d0c7286a435

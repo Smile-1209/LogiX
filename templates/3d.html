@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unitree LiDAR 3D Map</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
     <!-- Three.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -26,7 +29,11 @@
             --font-mono: 'JetBrains Mono', monospace;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
             background: var(--bg-color);
@@ -41,10 +48,13 @@
             width: 100vw;
             height: 100vh;
             position: absolute;
-            top: 0; left: 0;
+            top: 0;
+            left: 0;
         }
 
-        canvas { display: block; }
+        canvas {
+            display: block;
+        }
 
         /* HUD Overlay */
         .hud {
@@ -68,7 +78,8 @@
         .hud-toggle-btn {
             position: absolute;
             top: 0;
-            right: -42px; /* 패널 오른쪽에 튀어나오게 배치 */
+            right: -42px;
+            /* 패널 오른쪽에 튀어나오게 배치 */
             pointer-events: auto;
             background: rgba(10, 14, 23, 0.75);
             backdrop-filter: blur(16px);
@@ -86,9 +97,9 @@
         }
 
         .hud-toggle-btn:hover {
-            background: rgba(255,255,255,0.12);
+            background: rgba(255, 255, 255, 0.12);
             color: white;
-            border-color: rgba(255,255,255,0.2);
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
         .hud-title {
@@ -96,10 +107,12 @@
             font-weight: 700;
             letter-spacing: -0.5px;
             margin-bottom: 16px;
-            text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
         }
 
-        .hud-title span { color: var(--accent-cyan); }
+        .hud-title span {
+            color: var(--accent-cyan);
+        }
 
         .hud-panel {
             background: rgba(10, 14, 23, 0.75);
@@ -121,10 +134,14 @@
         }
 
         .hud-row:not(:last-child) {
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .hud-label { color: var(--text-muted); font-weight: 400; }
+        .hud-label {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
         .hud-value {
             font-family: var(--font-mono);
             font-weight: 700;
@@ -132,7 +149,9 @@
             font-size: 0.9rem;
         }
 
-        .hud-value.green { color: var(--accent-green); }
+        .hud-value.green {
+            color: var(--accent-green);
+        }
 
         /* Status Badge */
         .status-row {
@@ -143,12 +162,14 @@
         }
 
         .status-dot {
-            width: 8px; height: 8px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: var(--accent-green);
             box-shadow: 0 0 10px var(--accent-green);
             animation: pulse 2s infinite;
         }
+
         .status-dot.off {
             background: #f87171;
             box-shadow: 0 0 10px #f87171;
@@ -156,8 +177,39 @@
         }
 
         @keyframes pulse {
-            0%, 100% { transform: scale(0.9); opacity: 0.7; }
-            50% { transform: scale(1.15); opacity: 1; }
+
+            0%,
+            100% {
+                transform: scale(0.9);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+        }
+
+
+        .red {
+            color: #f87171 !important;
+        }
+
+        .pulse-alert {
+            color: #f87171 !important;
+            text-shadow: 0 0 15px #f87171;
+            animation: alert-blink 0.5s infinite alternate;
+            font-weight: 800;
+        }
+
+        @keyframes alert-blink {
+            from {
+                opacity: 0.5;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         .status-text {
@@ -174,7 +226,7 @@
         }
 
         .btn {
-            background: rgba(255,255,255,0.06);
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--glass-border);
             color: var(--text-muted);
             border-radius: 8px;
@@ -188,9 +240,9 @@
         }
 
         .btn:hover {
-            background: rgba(255,255,255,0.12);
+            background: rgba(255, 255, 255, 0.12);
             color: white;
-            border-color: rgba(255,255,255,0.2);
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
         .btn.danger:hover {
@@ -223,7 +275,7 @@
 
         .nav-link a:hover {
             color: white;
-            border-color: rgba(255,255,255,0.2);
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
         /* Color Legend */
@@ -252,6 +304,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <div id="canvas-container"></div>
@@ -262,151 +315,163 @@
             <div class="hud-title"><span>Unitree</span> LiDAR 3D Map</div>
             <div class="hud-panel">
                 <div class="status-row">
-                <div class="status-dot off" id="ws-dot"></div>
-                <div class="status-text" id="ws-status">Disconnected</div>
-            </div>
-            <div class="hud-row">
-                <span class="hud-label">누적 포인트</span>
-                <span class="hud-value" id="total-points">0</span>
-            </div>
-            <div class="hud-row">
-                <span class="hud-label">배치 수신</span>
-                <span class="hud-value green" id="batch-count">0</span>
-            </div>
-            <div class="hud-row">
-                <span class="hud-label">이번 배치</span>
-                <span class="hud-value" id="last-batch-pts">0</span>
-            </div>
-            <div class="hud-row">
-                <span class="hud-label">FPS</span>
-                <span class="hud-value green" id="fps">0</span>
-            </div>
-            
-            <!-- Axis Controls -->
-            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
-                <div class="hud-row">
-                    <span class="hud-label">좌우 반전 (Left/Right)</span>
-                    <input type="checkbox" id="check-flip-x" style="cursor: pointer;">
+                    <div class="status-dot off" id="ws-dot"></div>
+                    <div class="status-text" id="ws-status">Disconnected</div>
                 </div>
                 <div class="hud-row">
-                    <span class="hud-label">전후 반전 (Front/Back)</span>
-                    <input type="checkbox" id="check-flip-z" style="cursor: pointer;">
+                    <span class="hud-label">누적 포인트</span>
+                    <span class="hud-value" id="total-points">0</span>
                 </div>
                 <div class="hud-row">
-                    <span class="hud-label">높낮이 반전 (Up/Down)</span>
-                    <input type="checkbox" id="check-flip-y" style="cursor: pointer;">
+                    <span class="hud-label">배치 수신</span>
+                    <span class="hud-value green" id="batch-count">0</span>
                 </div>
                 <div class="hud-row">
-                    <span class="hud-label">축 교체 (Swap X/Y)</span>
-                    <input type="checkbox" id="check-swap-xy" style="cursor: pointer;">
+                    <span class="hud-label">이번 배치</span>
+                    <span class="hud-value" id="last-batch-pts">0</span>
                 </div>
                 <div class="hud-row">
-                    <span class="hud-label">노이즈 필터 (Noise Filter)</span>
-                    <input type="checkbox" id="check-filter" style="cursor: pointer;" checked>
+                    <span class="hud-label">FPS</span>
+                    <span class="hud-value green" id="fps">0</span>
                 </div>
-            <div style="font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 10px;">
-                * 카메라 뷰 이동: WASD(전후좌우), Q/E(상하)
+
+                <!-- Axis Controls -->
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div class="hud-row">
+                        <span class="hud-label">좌우 반전 (Left/Right)</span>
+                        <input type="checkbox" id="check-flip-x" style="cursor: pointer;">
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-label">전후 반전 (Front/Back)</span>
+                        <input type="checkbox" id="check-flip-z" style="cursor: pointer;">
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-label">높낮이 반전 (Up/Down)</span>
+                        <input type="checkbox" id="check-flip-y" style="cursor: pointer;">
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-label">축 교체 (Swap X/Y)</span>
+                        <input type="checkbox" id="check-swap-xy" style="cursor: pointer;">
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-label">노이즈 필터 (Noise Filter)</span>
+                        <input type="checkbox" id="check-filter" style="cursor: pointer;" checked>
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-label" style="font-size: 0.75rem;">인식 감도 (<span id="val-cluster">0.25</span>m)</span>
+                        <input type="range" id="slider-cluster" min="0.1" max="1.0" step="0.05" value="0.25" style="width: 70px; cursor: pointer;" oninput="document.getElementById('val-cluster').textContent=this.value">
+                    </div>
+                    <div style="font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 10px;">
+                        * 카메라 뷰 이동: WASD(전후좌우), Q/E(상하)
+                    </div>
+
+                    <div class="hud-actions" style="margin-top: 15px;">
+                        <button class="btn" id="btn-top">Top View</button>
+                        <button class="btn" id="btn-reset-cam">Reset Cam</button>
+                        <button class="btn danger" id="btn-clear">Clear 맵</button>
+                    </div>
+
+                    <div class="hud-actions" style="margin-top: 15px;">
+                        <button class="btn" id="btn-set-warehouse" style="border-color: #00ffff; color: #00ffff;">작업구역
+                            설정 (8점)</button>
+                        <button class="btn" id="btn-clear-warehouse">작업구역 해제</button>
+                    </div>
+                    <div class="hud-actions" style="margin-top: 8px;">
+                        <button class="btn" id="btn-set-danger" style="border-color: #ef4444; color: #ef4444;">위험구역 설정
+                            (4점)</button>
+                        <button class="btn" id="btn-clear-danger">위험구역 해제</button>
+                    </div>
+                    <div id="roi-status-text"
+                        style="font-size: 11px; color: #00ffff; margin-top: 5px; font-weight: bold; display:none;">
+                        준비됨
+                    </div>
+                </div>
+                <div class="hud-toggle-btn" id="btn-toggle-hud" title="메뉴 접기/펴기">&#9664;</div>
             </div>
-            
-            <div class="hud-actions" style="margin-top: 15px;">
-                <button class="btn" id="btn-top">Top View</button>
-                <button class="btn" id="btn-reset-cam">Reset Cam</button>
-                <button class="btn danger" id="btn-clear">Clear 맵</button>
+
+            <!-- Nav -->
+            <div class="nav-link">
+                <a href="/">← Console</a>
             </div>
-            
-            <div class="hud-actions" style="margin-top: 15px;">
-                <button class="btn" id="btn-set-warehouse" style="border-color: #00ffff; color: #00ffff;">작업구역 설정 (8점)</button>
-                <button class="btn" id="btn-clear-warehouse">작업구역 해제</button>
+
+            <!-- Legend -->
+            <div class="legend">
+                <div class="legend-bar"></div>
+                <div class="legend-labels">
+                    <span>Low Z</span>
+                    <span>High Z</span>
+                </div>
             </div>
-            <div class="hud-actions" style="margin-top: 8px;">
-                <button class="btn" id="btn-set-danger" style="border-color: #ef4444; color: #ef4444;">위험구역 설정 (4점)</button>
-                <button class="btn" id="btn-clear-danger">위험구역 해제</button>
-            </div>
-            <div id="roi-status-text" style="font-size: 11px; color: #00ffff; margin-top: 5px; font-weight: bold; display:none;">
-                준비됨
-            </div>
-        </div>
-        <div class="hud-toggle-btn" id="btn-toggle-hud" title="메뉴 접기/펴기">&#9664;</div>
-    </div>
 
-    <!-- Nav -->
-    <div class="nav-link">
-        <a href="/">← Console</a>
-    </div>
+            <script>
+                // =====================================================
+                // CONFIG
+                // =====================================================
+                const MAX_POINTS = 2500000; // 2.5M 포인트로 지도 확장 허용
+                const POINT_SIZE = 1.2;
 
-    <!-- Legend -->
-    <div class="legend">
-        <div class="legend-bar"></div>
-        <div class="legend-labels">
-            <span>Low Z</span>
-            <span>High Z</span>
-        </div>
-    </div>
+                // =====================================================
+                // THREE.JS SETUP
+                // =====================================================
+                const container = document.getElementById('canvas-container');
+                const scene = new THREE.Scene();
+                scene.background = new THREE.Color(0x0a0e17);
+                scene.fog = new THREE.FogExp2(0x0a0e17, 0.001);
 
-    <script>
-        // =====================================================
-        // CONFIG
-        // =====================================================
-        const MAX_POINTS = 2500000; // 2.5M 포인트로 지도 확장 허용
-        const POINT_SIZE = 1.2;
+                const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 5000);
+                camera.position.set(0, 30, 60);
+                camera.lookAt(0, 0, 0);
 
-        // =====================================================
-        // THREE.JS SETUP
-        // =====================================================
-        const container = document.getElementById('canvas-container');
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x0a0e17);
-        scene.fog = new THREE.FogExp2(0x0a0e17, 0.001);
+                const renderer = new THREE.WebGLRenderer({ antialias: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
 
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 5000);
-        camera.position.set(0, 30, 60); 
-        camera.lookAt(0, 0, 0);
+                // Controls
+                const controls = new THREE.OrbitControls(camera, renderer.domElement);
+                controls.enableDamping = true;
+                controls.dampingFactor = 0.08;
+                controls.rotateSpeed = 0.6;
+                controls.zoomSpeed = 1.2;
+                controls.panSpeed = 1.0;
+                controls.minDistance = 0.01;
+                controls.maxDistance = 2000;
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        container.appendChild(renderer.domElement);
+                // =====================================================
+                // GRID & AXES
+                // =====================================================
+                const gridHelper = new THREE.GridHelper(500, 500, 0x1e293b, 0x1e293b);
+                gridHelper.material.opacity = 0.4;
+                gridHelper.material.transparent = true;
+                scene.add(gridHelper);
 
-        // Controls
-        const controls = new THREE.OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.08;
-        controls.rotateSpeed = 0.6;
-        controls.zoomSpeed = 1.2;
-        controls.panSpeed = 1.0;
-        controls.minDistance = 0.01;
-        controls.maxDistance = 2000;
+                const axesHelper = new THREE.AxesHelper(10);
+                axesHelper.material.opacity = 0.5;
+                scene.add(axesHelper);
 
-        // =====================================================
-        // GRID & AXES
-        // =====================================================
-        const gridHelper = new THREE.GridHelper(500, 500, 0x1e293b, 0x1e293b);
-        gridHelper.material.opacity = 0.4;
-        gridHelper.material.transparent = true;
-        scene.add(gridHelper);
+                const groundPlane = new THREE.Mesh(
+                    new THREE.PlaneGeometry(2000, 2000),
+                    new THREE.MeshBasicMaterial({ visible: false })
+                );
+                groundPlane.rotation.x = -Math.PI / 2;
+                scene.add(groundPlane);
 
-        const axesHelper = new THREE.AxesHelper(10);
-        axesHelper.material.opacity = 0.5;
-        scene.add(axesHelper);
+                // =====================================================
+                // POINT CLOUD BUFFER
+                // =====================================================
+                const positions = new Float32Array(MAX_POINTS * 3);
+                const colors = new Float32Array(MAX_POINTS * 3);
 
+                const geometry = new THREE.BufferGeometry();
+                geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+                geometry.setDrawRange(0, 0);
 
-
-        // =====================================================
-        // POINT CLOUD BUFFER
-        // =====================================================
-        const positions = new Float32Array(MAX_POINTS * 3);
-        const colors = new Float32Array(MAX_POINTS * 3);
-
-        const geometry = new THREE.BufferGeometry();
-        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-        geometry.setDrawRange(0, 0);
-
-        const material = new THREE.ShaderMaterial({
-            uniforms: {
-                pointSize: { value: POINT_SIZE },
-            },
-            vertexShader: `
+                const material = new THREE.ShaderMaterial({
+                    uniforms: {
+                        pointSize: { value: POINT_SIZE },
+                    },
+                    vertexShader: `
                 uniform float pointSize;
                 attribute vec3 color;
                 varying vec3 vColor;
@@ -417,7 +482,7 @@
                     gl_Position = projectionMatrix * mvPosition;
                 }
             `,
-            fragmentShader: `
+                    fragmentShader: `
                 varying vec3 vColor;
                 void main() {
                     vec2 center = gl_PointCoord - vec2(0.5);
@@ -425,596 +490,716 @@
                     gl_FragColor = vec4(vColor, 1.0);
                 }
             `,
-            transparent: true,
-            depthWrite: true,
-            depthTest: true
-        });
-
-        const pointCloud = new THREE.Points(geometry, material);
-        pointCloud.frustumCulled = false; // 카메라 회전 시 포인트가 사라지는 현상 방지
-        scene.add(pointCloud);
-
-        let currentPointCount = 0;
-        let zMin = Infinity, zMax = -Infinity;
-        
-        // =====================================================
-        // 8-Point ROI Selection
-        // =====================================================
-        const raycaster = new THREE.Raycaster();
-        raycaster.params.Points.threshold = 0.5; // 좀 넉넉하게 클릭 가능하게 설정
-        const mouseObj = new THREE.Vector2();
-        
-        let warehouseSelecting = false;
-        let warehouseEnabled = false;
-        let warehousePoints = [];
-        let warehouseMarkers = [];
-        let warehouseSavedCameraState = null;
-        
-        let warehouseOBB = {
-            centerX: 0, centerZ: 0, cosA: 1, sinA: 0, angle: 0,
-            localMinX: 0, localMaxX: 0, localMinY: 0, localMaxY: 0, localMinZ: 0, localMaxZ: 0
-        };
-
-        const warehouseLine = new THREE.LineSegments(
-            new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
-            new THREE.LineBasicMaterial({ color: 0x00ffff, linewidth: 2 })
-        );
-        warehouseLine.visible = false;
-        scene.add(warehouseLine);
-
-        // --- 위험구역 (Danger Zone) ---
-        let dangerSelecting = false;
-        let dangerEnabled = false;
-        let dangerPoints = [];
-        let dangerMarkers = [];
-        let dangerOBB = {
-            centerX: 0, centerZ: 0, cosA: 1, sinA: 0, angle: 0,
-            localMinX: 0, localMaxX: 0, localMinY: 0, localMaxY: 0, localMinZ: 0, localMaxZ: 0
-        };
-        const dangerLine = new THREE.Mesh(
-            new THREE.BoxGeometry(1, 1, 1),
-            new THREE.MeshBasicMaterial({ color: 0xff0000, wireframe: true, transparent: true, opacity: 0.8 })
-        );
-        dangerLine.visible = false;
-        scene.add(dangerLine);
-
-        // --- 가이드 메쉬 ---
-        const warehouseGuideMesh = new THREE.Mesh(
-            new THREE.BoxGeometry(1, 1, 1),
-            new THREE.MeshBasicMaterial({ color: 0x00ffff, transparent: true, opacity: 0.1, visible: false })
-        );
-        scene.add(warehouseGuideMesh);
-
-        let dangerClickCount = 0;
-        let dangerP1Local = null;
-
-        container.addEventListener('click', (e) => {
-            if (!warehouseSelecting && !dangerSelecting) return;
-            const rect = container.getBoundingClientRect();
-            mouseObj.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-            mouseObj.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-            raycaster.setFromCamera(mouseObj, camera);
-            
-            if (warehouseSelecting) {
-                const intersects = raycaster.intersectObjects([pointCloud, groundPlane]);
-                if (intersects.length > 0) {
-                    const pt = intersects[0].point;
-                    let statusEl = document.getElementById('roi-status-text');
-                    warehousePoints.push(pt.clone());
-                    const m = new THREE.Mesh(new THREE.SphereGeometry(0.3), new THREE.MeshBasicMaterial({ color: 0x00ffff }));
-                    m.position.copy(pt); scene.add(m); warehouseMarkers.push(m);
-                    if (warehousePoints.length === 1) statusEl.textContent = '창고 방향(벽면) 2번째 점 클릭...';
-                    else if (warehousePoints.length === 4) {
-                        smoothCameraMove(new THREE.Vector3(0, -60, 0), new THREE.Vector3(0, 0, 0), 1800);
-                        statusEl.textContent = '바닥 4번 더 클릭...';
-                    } else statusEl.textContent = `창고 지점 (${warehousePoints.length}/8)`;
-
-                    if (warehousePoints.length === 8) {
-                        const p1 = warehousePoints[0], p2 = warehousePoints[1];
-                        const angle = Math.atan2(p2.z - p1.z, p2.x - p1.x);
-                        const cosA = Math.cos(-angle), sinA = Math.sin(-angle);
-                        const avgCX = warehousePoints.reduce((s,p)=>s+p.x,0)/8, avgCZ = warehousePoints.reduce((s,p)=>s+p.z,0)/8;
-                        let lMinX=Infinity,lMaxX=-Infinity,lMinY=Infinity,lMaxY=-Infinity,lMinZ=Infinity,lMaxZ=-Infinity;
-                        warehousePoints.forEach(p=>{
-                            const dx=p.x-avgCX, dz=p.z-avgCZ;
-                            const lx=dx*cosA - dz*sinA, lz=dx*sinA + dz*cosA;
-                            lMinX=Math.min(lMinX,lx); lMaxX=Math.max(lMaxX,lx);
-                            lMinY=Math.min(lMinY,p.y); lMaxY=Math.max(lMaxY,p.y);
-                            lMinZ=Math.min(lMinZ,lz); lMaxZ=Math.max(lMaxZ,lz);
-                        });
-                        const lCX=(lMinX+lMaxX)/2, lCY=(lMinY+lMaxY)/2, lCZ=(lMinZ+lMaxZ)/2;
-                        const geoCX = avgCX + lCX*Math.cos(angle) - lCZ*Math.sin(angle);
-                        const geoCZ = avgCZ + lCX*Math.sin(angle) + lCZ*Math.cos(angle);
-                        const w = lMaxX-lMinX, h = lMaxY-lMinY, d = lMaxZ-lMinZ;
-                        warehouseOBB = { centerX:geoCX, centerZ:geoCZ, angle, cosA, sinA, localMinX:-w/2, localMaxX:w/2, localMinY:-h/2, localMaxY:h/2, localMinZ:-d/2, localMaxZ:d/2 };
-                        warehouseLine.position.set(geoCX, lCY, geoCZ); warehouseLine.scale.set(w, h, d); warehouseLine.rotation.y = -angle; warehouseLine.visible = true;
-                        warehouseGuideMesh.position.copy(warehouseLine.position); warehouseGuideMesh.scale.copy(warehouseLine.scale); warehouseGuideMesh.rotation.copy(warehouseLine.rotation);
-                        warehouseEnabled = true; warehouseSelecting = false; controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
-                        if (warehouseSavedCameraState) { smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target); warehouseSavedCameraState = null; }
-                        statusEl.textContent = '작업구역 설정 완료. 위험구역 2지점 클릭.'; statusEl.style.color = '#34d399'; clearPoints();
-                    }
-                }
-            } else if (dangerSelecting) {
-                const intersects = raycaster.intersectObject(warehouseGuideMesh);
-                if (intersects.length > 0) {
-                    const localPt = warehouseGuideMesh.worldToLocal(intersects[0].point.clone());
-                    localPt.x = THREE.MathUtils.clamp(localPt.x, -0.5, 0.5);
-                    localPt.z = THREE.MathUtils.clamp(localPt.z, -0.5, 0.5);
-                    if (dangerClickCount === 0) {
-                        dangerP1Local = localPt.clone(); dangerClickCount = 1;
-                        document.getElementById('roi-status-text').textContent = '반대편 점 클릭 (1/2)';
-                        const m = new THREE.Mesh(new THREE.SphereGeometry(0.3), new THREE.MeshBasicMaterial({ color: 0xff0000 }));
-                        m.position.copy(intersects[0].point); scene.add(m); dangerMarkers.push(m);
-                    } else {
-                        const lMinX = Math.min(dangerP1Local.x, localPt.x)*warehouseGuideMesh.scale.x;
-                        const lMaxX = Math.max(dangerP1Local.x, localPt.x)*warehouseGuideMesh.scale.x;
-                        const lMinZ = Math.min(dangerP1Local.z, localPt.z)*warehouseGuideMesh.scale.z;
-                        const lMaxZ = Math.max(dangerP1Local.z, localPt.z)*warehouseGuideMesh.scale.z;
-                        const w = warehouseOBB;
-                        dangerOBB = { centerX:w.centerX, centerZ:w.centerZ, angle:w.angle, cosA:w.cosA, sinA:w.sinA, localMinX:lMinX, localMaxX:lMaxX, localMinY:w.localMinY, localMaxY:w.localMaxY, localMinZ:lMinZ, localMaxZ:lMaxZ };
-                        const lAvgX=(lMinX+lMaxX)/2, lAvgZ=(lMinZ+lMaxZ)/2;
-                        const worldPos = warehouseGuideMesh.localToWorld(new THREE.Vector3(lAvgX/warehouseGuideMesh.scale.x, 0, lAvgZ/warehouseGuideMesh.scale.z));
-                        dangerLine.position.set(worldPos.x, warehouseGuideMesh.position.y, worldPos.z); dangerLine.scale.set(lMaxX-lMinX, warehouseGuideMesh.scale.y, lMaxZ-lMinZ); dangerLine.rotation.copy(warehouseGuideMesh.rotation); dangerLine.visible = true;
-                        dangerEnabled = true; dangerSelecting = false; dangerClickCount = 0; warehouseGuideMesh.visible = false;
-                        controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
-                        document.getElementById('roi-status-text').textContent = '위험구역 설정 완료.'; document.getElementById('roi-status-text').style.color = '#ef4444';
-                        if (warehouseSavedCameraState) { smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target); warehouseSavedCameraState = null; }
-                        clearPoints();
-                    }
-                }
-            }
-        });
-
-        container.addEventListener('mousemove', (e) => {
-            if (dangerSelecting && dangerClickCount === 1) {
-                const rect = container.getBoundingClientRect();
-                mouseObj.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-                mouseObj.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-                raycaster.setFromCamera(mouseObj, camera);
-                const intersects = raycaster.intersectObject(warehouseGuideMesh);
-                if (intersects.length > 0) {
-                    const localPt = warehouseGuideMesh.worldToLocal(intersects[0].point.clone());
-                    localPt.x = THREE.MathUtils.clamp(localPt.x, -0.5, 0.5); localPt.z = THREE.MathUtils.clamp(localPt.z, -0.5, 0.5);
-                    const lMinX = Math.min(dangerP1Local.x, localPt.x)*warehouseGuideMesh.scale.x, lMaxX = Math.max(dangerP1Local.x, localPt.x)*warehouseGuideMesh.scale.x;
-                    const lMinZ = Math.min(dangerP1Local.z, localPt.z)*warehouseGuideMesh.scale.z, lMaxZ = Math.max(dangerP1Local.z, localPt.z)*warehouseGuideMesh.scale.z;
-                    const lAvgX=(lMinX+lMaxX)/2, lAvgZ=(lMinZ+lMaxZ)/2;
-                    const worldPos = warehouseGuideMesh.localToWorld(new THREE.Vector3(lAvgX/warehouseGuideMesh.scale.x, 0, lAvgZ/warehouseGuideMesh.scale.z));
-                    dangerLine.position.set(worldPos.x, warehouseGuideMesh.position.y, worldPos.z); dangerLine.scale.set(lMaxX-lMinX||0.01, warehouseGuideMesh.scale.y, lMaxZ-lMinZ||0.01); dangerLine.rotation.copy(warehouseGuideMesh.rotation); dangerLine.visible = true;
-                }
-            }
-        });
-
-\n\n        let imuOffsetQuat = new THREE.Quaternion(); // 관성 측정 장치 오프셋
-        
-        // Odometry Variables
-        let currentPos = new THREE.Vector3(0, 0, 0);
-        let currentVel = new THREE.Vector3(0, 0, 0);
-        let currentYawOffset = 0; // Manual yaw nudge
-        let lastStamp = 0;
-        let gravity = new THREE.Vector3(0, -9.81, 0); 
-        let isStationary = true;
-        let stationaryCount = 0;
-        let accHistory = []; // Magnitude history for stationary detection
-
-        // Color LUT: height-based gradient
-        function heightToColor(y, minY, maxY) {
-            const range = maxY - minY;
-            if (range === 0) return { r: 0.13, g: 0.83, b: 0.93 };
-
-            let t = (y - minY) / range;
-            t = Math.max(0, Math.min(1, t));
-
-            let r, g, b;
-            if (t < 0.25) {
-                const s = t / 0.25;
-                r = 0.23 * (1 - s) + 0.13 * s;
-                g = 0.51 * (1 - s) + 0.83 * s;
-                b = 0.96 * (1 - s) + 0.93 * s;
-            } else if (t < 0.5) {
-                const s = (t - 0.25) / 0.25;
-                r = 0.13 * (1 - s) + 0.20 * s;
-                g = 0.83 * (1 - s) + 0.83 * s;
-                b = 0.93 * (1 - s) + 0.60 * s;
-            } else if (t < 0.75) {
-                const s = (t - 0.5) / 0.25;
-                r = 0.20 * (1 - s) + 0.98 * s;
-                g = 0.83 * (1 - s) + 0.75 * s;
-                b = 0.60 * (1 - s) + 0.15 * s;
-            } else {
-                const s = (t - 0.75) / 0.25;
-                r = 0.98 * (1 - s) + 0.94 * s;
-                g = 0.75 * (1 - s) + 0.27 * s;
-                b = 0.15 * (1 - s) + 0.27 * s;
-            }
-            return { r, g, b };
-        }
-
-        function addPointsFromScans(scanArray) {
-            if (scanArray.length === 0) return;
-
-            const posAttr = geometry.getAttribute('position');
-            const colAttr = geometry.getAttribute('color');
-
-            const flipX = document.getElementById('check-flip-x').checked ? -1 : 1;
-            const flipZ = document.getElementById('check-flip-z').checked ? -1 : 1;
-            const flipY = document.getElementById('check-flip-y').checked ? -1 : 1;
-            const swapXY = document.getElementById('check-swap-xy').checked;
-            const useFilter = document.getElementById('check-filter').checked;
-
-            let totalNewPoints = 0;
-            scanArray.forEach(s => totalNewPoints += s.length);
-
-            let writeIdx = currentPointCount;
-            if (currentPointCount + totalNewPoints > MAX_POINTS) {
-                const overflow = (currentPointCount + totalNewPoints) - MAX_POINTS;
-                positions.copyWithin(0, overflow * 3);
-                colors.copyWithin(0, overflow * 3);
-                writeIdx = MAX_POINTS - totalNewPoints;
-                currentPointCount = writeIdx;
-            }
-
-            scanArray.forEach(points => {
-                points.forEach(pt => {
-                    // Distance Filter
-                    if (useFilter) {
-                        const dist = Math.sqrt(pt[0]**2 + pt[1]**2 + pt[2]**2);
-                        if (dist < 0.5 || dist > 25) return;
-                    }
-
-                    let lx = pt[0], ly = pt[1], lz = pt[2];
-                    if (swapXY) { let tmp = lx; lx = ly; ly = tmp; }
-
-                    let finalX = lx * flipX;
-                    let finalY = lz * flipY; 
-                    let finalZ = ly * -1 * flipZ;
-
-                    // 1단계: 작업구역(Warehouse Area) 필터링
-                    if (warehouseEnabled) {
-                        const dx = finalX - warehouseOBB.centerX;
-                        const dz = finalZ - warehouseOBB.centerZ;
-                        const lx = dx * warehouseOBB.cosA - dz * warehouseOBB.sinA;
-                        const lz = dx * warehouseOBB.sinA + dz * warehouseOBB.cosA;
-
-                        if (lx < warehouseOBB.localMinX || lx > warehouseOBB.localMaxX ||
-                            finalY < warehouseOBB.localMinY || finalY > warehouseOBB.localMaxY ||
-                            lz < warehouseOBB.localMinZ || lz > warehouseOBB.localMaxZ) {
-                            return; // 창고 밖이면 버림
-                        }
-                    }
-
-                    // 2단계: 위험구역(Danger Zone) 체크
-                    let isDanger = false;
-                    if (dangerEnabled) {
-                        const ddx = finalX - dangerOBB.centerX;
-                        const ddz = finalZ - dangerOBB.centerZ;
-                        const dlx = ddx * dangerOBB.cosA - ddz * dangerOBB.sinA;
-                        const dlz = ddx * dangerOBB.sinA + ddz * dangerOBB.cosA;
-
-                        if (dlx >= dangerOBB.localMinX && dlx <= dangerOBB.localMaxX &&
-                            finalY >= dangerOBB.localMinY && finalY <= dangerOBB.localMaxY &&
-                            dlz >= dangerOBB.localMinZ && dlz <= dangerOBB.localMaxZ) {
-                            isDanger = true;
-                        }
-                    }
-
-                    const idx = writeIdx * 3;
-                    positions[idx]     = finalX;
-                    positions[idx + 1] = finalY;
-                    positions[idx + 2] = finalZ;
-
-                    if (finalY < zMin) zMin = finalY;
-                    if (finalY > zMax) zMax = finalY;
-
-                    if (isDanger) {
-                        // 위험구역 포인트는 강렬한 빨간색으로 고정
-                        colors[idx]     = 1.0;
-                        colors[idx + 1] = 0.0;
-                        colors[idx + 2] = 0.0;
-                    } else {
-                        const c = heightToColor(finalY, zMin, zMax);
-                        colors[idx]     = c.r;
-                        colors[idx + 1] = c.g;
-                        colors[idx + 2] = c.b;
-                    }
-
-                    writeIdx++;
+                    transparent: true,
+                    depthWrite: true,
+                    depthTest: true
                 });
-            });
 
-            currentPointCount = writeIdx;
-            posAttr.needsUpdate = true;
-            colAttr.needsUpdate = true;
-            geometry.setDrawRange(0, currentPointCount);
-        }
+                const pointCloud = new THREE.Points(geometry, material);
+                pointCloud.frustumCulled = false; // 카메라 회전 시 포인트가 사라지는 현상 방지
+                scene.add(pointCloud);
 
-        function clearPoints() {
-            currentPointCount = 0;
-            zMin = Infinity;
-            zMax = -Infinity;
-            geometry.setDrawRange(0, 0);
-        }
+                let currentPointCount = 0;
+                let zMin = Infinity, zMax = -Infinity;
 
-        // =====================================================
-        // CAMERA UTILITIES
-        // =====================================================
-        function smoothCameraMove(newPos, newTarget, duration = 1200) {
-            const startPos = camera.position.clone();
-            const startTarget = controls.target.clone();
+                // =====================================================
+                // 8-Point ROI Selection
+                // =====================================================
+                const raycaster = new THREE.Raycaster();
+                raycaster.params.Points.threshold = 0.5; // 좀 넉넉하게 클릭 가능하게 설정
+                const mouseObj = new THREE.Vector2();
 
-            // =====================================================
-            // [구글 어스 스타일 '스윙' Arc 생성]
-            // 수직으로 바로 떨어지는 게 아니라, 옆으로 크게 "휘감으면서"
-            // 이동하는 궤적을 만듭니다.
-            // =====================================================
-            const midPoint = startPos.clone().lerp(newPos, 0.5);
-            const startDist = startPos.length();
-            const endDist = newPos.length();
-            const maxDist = Math.max(startDist, endDist, 60);
+                let warehouseSelecting = false;
+                let warehouseEnabled = false;
+                let warehousePoints = [];
+                let warehouseMarkers = [];
+                let warehouseSavedCameraState = null;
 
-            // 시작점과 끝점이 거의 정반대(수직 위/아래)인지 체크
-            const dot = startPos.clone().normalize().dot(newPos.clone().normalize());
-            let controlPoint;
+                let warehouseOBB = {
+                    centerX: 0, centerZ: 0, cosA: 1, sinA: 0, angle: 0,
+                    localMinX: 0, localMaxX: 0, localMinY: 0, localMaxY: 0, localMinZ: 0, localMaxZ: 0
+                };
 
-            if (Math.abs(dot) > 0.92) {
-                // 수직 반전 케이스 (탑 -> 바텀): 옆(Z축)으로 크게 궤적을 튕겨냄
-                // 이렇게 하면 창고를 관통하지 않고 옆으로 "스윙"하며 내려갑니다.
-                controlPoint = new THREE.Vector3(0, 0, maxDist * 1.8);
-            } else {
-                // 일반적인 케이스: 중간 지점을 바깥쪽으로 밀어냄
-                controlPoint = midPoint.clone().normalize().multiplyScalar(maxDist * 1.6);
-            }
+                const warehouseLine = new THREE.LineSegments(
+                    new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
+                    new THREE.LineBasicMaterial({ color: 0x00ffff, linewidth: 2 })
+                );
+                warehouseLine.visible = false;
+                scene.add(warehouseLine);
 
-            // 곡률이 너무 낮으면(원점에 너무 가까우면) 최소 높이/거리 보정
-            if (controlPoint.length() < 40) controlPoint.set(0, 50, 0);
+                // --- 위험구역 (Danger Zone) ---
+                let dangerSelecting = false;
+                let dangerEnabled = false;
+                let dangerPoints = [];
+                let dangerMarkers = [];
+                let dangerOBB = {
+                    centerX: 0, centerZ: 0, cosA: 1, sinA: 0, angle: 0,
+                    localMinX: 0, localMaxX: 0, localMinY: 0, localMaxY: 0, localMinZ: 0, localMaxZ: 0
+                };
+                const dangerLine = new THREE.Mesh(
+                    new THREE.BoxGeometry(1, 1, 1),
+                    new THREE.MeshBasicMaterial({ color: 0xff0000, wireframe: true, transparent: true, opacity: 0.8 })
+                );
+                dangerLine.visible = false;
+                scene.add(dangerLine);
 
-            // 이차 베지어 곡선 생성
-            const curve = new THREE.QuadraticBezierCurve3(startPos, controlPoint, newPos);
+                // --- 가이드 메쉬 ---
+                const warehouseGuideMesh = new THREE.Mesh(
+                    new THREE.BoxGeometry(1, 1, 1),
+                    new THREE.MeshBasicMaterial({ color: 0x00ffff, transparent: true, opacity: 0.1, visible: false })
+                );
+                scene.add(warehouseGuideMesh);
+                let dangerClickCount = 0;
+                let dangerP1Local = null;
 
-            new TWEEN.Tween({ t: 0 })
-                .to({ t: 1 }, duration)
-                .easing(TWEEN.Easing.Quadratic.InOut)
-                .onUpdate((obj) => {
-                    const pt = curve.getPoint(obj.t);
-                    camera.position.copy(pt);
-                    controls.target.lerpVectors(startTarget, newTarget, obj.t);
+                // Object Detection Variables
+                let scanHistory = [];
+                const POINT_LIFETIME = 3000;
+                let dangerBoxPool = [];
+                let activeBoxes = [];
+                const CLUSTER_DISTANCE = 0.5; // (meters) distance threshold
+                const MIN_CLUSTER_POINTS = 5;
+
+                container.addEventListener('click', (e) => {
+                    if (!warehouseSelecting && !dangerSelecting) return;
+                    const rect = container.getBoundingClientRect();
+                    mouseObj.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    mouseObj.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                    raycaster.setFromCamera(mouseObj, camera);
+
+                    if (warehouseSelecting) {
+                        const intersects = raycaster.intersectObjects([pointCloud, groundPlane]);
+                        if (intersects.length > 0) {
+                            const pt = intersects[0].point;
+                            let statusEl = document.getElementById('roi-status-text');
+                            warehousePoints.push(pt.clone());
+                            const m = new THREE.Mesh(new THREE.SphereGeometry(0.3), new THREE.MeshBasicMaterial({ color: 0x00ffff }));
+                            m.position.copy(pt); scene.add(m); warehouseMarkers.push(m);
+                            if (warehousePoints.length === 1) statusEl.textContent = '창고 방향(벽면) 2번째 점 클릭...';
+                            else if (warehousePoints.length === 4) {
+                                smoothCameraMove(new THREE.Vector3(0, -60, 0), new THREE.Vector3(0, 0, 0), 1800);
+                                statusEl.textContent = '바닥 4번 더 클릭...';
+                            } else statusEl.textContent = `창고 지점 (${warehousePoints.length}/8)`;
+
+                            if (warehousePoints.length === 8) {
+                                const p1 = warehousePoints[0], p2 = warehousePoints[1];
+                                const angle = Math.atan2(p2.z - p1.z, p2.x - p1.x);
+                                const cosA = Math.cos(-angle), sinA = Math.sin(-angle);
+                                const avgCX = warehousePoints.reduce((s, p) => s + p.x, 0) / 8, avgCZ = warehousePoints.reduce((s, p) => s + p.z, 0) / 8;
+                                let lMinX = Infinity, lMaxX = -Infinity, lMinY = Infinity, lMaxY = -Infinity, lMinZ = Infinity, lMaxZ = -Infinity;
+                                warehousePoints.forEach(p => {
+                                    const dx = p.x - avgCX, dz = p.z - avgCZ;
+                                    const lx = dx * cosA - dz * sinA, lz = dx * sinA + dz * cosA;
+                                    lMinX = Math.min(lMinX, lx); lMaxX = Math.max(lMaxX, lx);
+                                    lMinY = Math.min(lMinY, p.y); lMaxY = Math.max(lMaxY, p.y);
+                                    lMinZ = Math.min(lMinZ, lz); lMaxZ = Math.max(lMaxZ, lz);
+                                });
+                                const lCX = (lMinX + lMaxX) / 2, lCY = (lMinY + lMaxY) / 2, lCZ = (lMinZ + lMaxZ) / 2;
+                                const geoCX = avgCX + lCX * Math.cos(angle) - lCZ * Math.sin(angle);
+                                const geoCZ = avgCZ + lCX * Math.sin(angle) + lCZ * Math.cos(angle);
+                                const w = lMaxX - lMinX, h = lMaxY - lMinY, d = lMaxZ - lMinZ;
+                                warehouseOBB = { centerX: geoCX, centerZ: geoCZ, angle, cosA, sinA, localMinX: -w / 2, localMaxX: w / 2, localMinY: -h / 2, localMaxY: h / 2, localMinZ: -d / 2, localMaxZ: d / 2 };
+                                warehouseLine.position.set(geoCX, lCY, geoCZ); warehouseLine.scale.set(w, h, d); warehouseLine.rotation.y = -angle; warehouseLine.visible = true;
+                                warehouseGuideMesh.position.copy(warehouseLine.position); warehouseGuideMesh.scale.copy(warehouseLine.scale); warehouseGuideMesh.rotation.copy(warehouseLine.rotation);
+                                warehouseEnabled = true; warehouseSelecting = false; controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+                                if (warehouseSavedCameraState) { smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target); warehouseSavedCameraState = null; }
+                                statusEl.textContent = '작업구역 설정 완료. 위험구역 2지점 클릭.'; statusEl.style.color = '#34d399'; clearPoints();
+                            }
+                        }
+                    } else if (dangerSelecting) {
+                        const intersects = raycaster.intersectObject(warehouseGuideMesh);
+                        if (intersects.length > 0) {
+                            const localPt = warehouseGuideMesh.worldToLocal(intersects[0].point.clone());
+                            localPt.x = THREE.MathUtils.clamp(localPt.x, -0.5, 0.5);
+                            localPt.z = THREE.MathUtils.clamp(localPt.z, -0.5, 0.5);
+                            if (dangerClickCount === 0) {
+                                dangerP1Local = localPt.clone(); dangerClickCount = 1;
+                                document.getElementById('roi-status-text').textContent = '반대편 점 클릭 (1/2)';
+                                const m = new THREE.Mesh(new THREE.SphereGeometry(0.3), new THREE.MeshBasicMaterial({ color: 0xff0000 }));
+                                m.position.copy(intersects[0].point); scene.add(m); dangerMarkers.push(m);
+                            } else {
+                                const lMinX = Math.min(dangerP1Local.x, localPt.x) * warehouseGuideMesh.scale.x;
+                                const lMaxX = Math.max(dangerP1Local.x, localPt.x) * warehouseGuideMesh.scale.x;
+                                const lMinZ = Math.min(dangerP1Local.z, localPt.z) * warehouseGuideMesh.scale.z;
+                                const lMaxZ = Math.max(dangerP1Local.z, localPt.z) * warehouseGuideMesh.scale.z;
+                                const w = warehouseOBB;
+                                dangerOBB = { centerX: w.centerX, centerZ: w.centerZ, angle: w.angle, cosA: w.cosA, sinA: w.sinA, localMinX: lMinX, localMaxX: lMaxX, localMinY: w.localMinY, localMaxY: w.localMaxY, localMinZ: lMinZ, localMaxZ: lMaxZ };
+                                const lAvgX = (lMinX + lMaxX) / 2, lAvgZ = (lMinZ + lMaxZ) / 2;
+                                const worldPos = warehouseGuideMesh.localToWorld(new THREE.Vector3(lAvgX / warehouseGuideMesh.scale.x, 0, lAvgZ / warehouseGuideMesh.scale.z));
+                                dangerLine.position.set(worldPos.x, warehouseGuideMesh.position.y, worldPos.z); dangerLine.scale.set(lMaxX - lMinX, warehouseGuideMesh.scale.y, lMaxZ - lMinZ); dangerLine.rotation.copy(warehouseGuideMesh.rotation); dangerLine.visible = true;
+                                dangerEnabled = true; dangerSelecting = false; dangerClickCount = 0; warehouseGuideMesh.visible = false;
+                                controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+                                document.getElementById('roi-status-text').textContent = '위험구역 설정 완료.'; document.getElementById('roi-status-text').style.color = '#ef4444';
+                                if (warehouseSavedCameraState) { smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target); warehouseSavedCameraState = null; }
+                                clearPoints();
+                            }
+                        }
+                    }
+                });
+
+                container.addEventListener('mousemove', (e) => {
+                    if (dangerSelecting && dangerClickCount === 1) {
+                        const rect = container.getBoundingClientRect();
+                        mouseObj.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                        mouseObj.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                        raycaster.setFromCamera(mouseObj, camera);
+                        const intersects = raycaster.intersectObject(warehouseGuideMesh);
+                        if (intersects.length > 0) {
+                            const localPt = warehouseGuideMesh.worldToLocal(intersects[0].point.clone());
+                            localPt.x = THREE.MathUtils.clamp(localPt.x, -0.5, 0.5); localPt.z = THREE.MathUtils.clamp(localPt.z, -0.5, 0.5);
+                            const lMinX = Math.min(dangerP1Local.x, localPt.x) * warehouseGuideMesh.scale.x, lMaxX = Math.max(dangerP1Local.x, localPt.x) * warehouseGuideMesh.scale.x;
+                            const lMinZ = Math.min(dangerP1Local.z, localPt.z) * warehouseGuideMesh.scale.z, lMaxZ = Math.max(dangerP1Local.z, localPt.z) * warehouseGuideMesh.scale.z;
+                            const lAvgX = (lMinX + lMaxX) / 2, lAvgZ = (lMinZ + lMaxZ) / 2;
+                            const worldPos = warehouseGuideMesh.localToWorld(new THREE.Vector3(lAvgX / warehouseGuideMesh.scale.x, 0, lAvgZ / warehouseGuideMesh.scale.z));
+                            dangerLine.position.set(worldPos.x, warehouseGuideMesh.position.y, worldPos.z); dangerLine.scale.set(lMaxX - lMinX || 0.01, warehouseGuideMesh.scale.y, lMaxZ - lMinZ || 0.01); dangerLine.rotation.copy(warehouseGuideMesh.rotation); dangerLine.visible = true;
+                        }
+                    }
+                });
+
+                let imuOffsetQuat = new THREE.Quaternion(); // 관성 측정 장치 오프셋
+
+                // Odometry Variables
+                let currentPos = new THREE.Vector3(0, 0, 0);
+                let currentVel = new THREE.Vector3(0, 0, 0);
+                let currentYawOffset = 0; // Manual yaw nudge
+                let lastStamp = 0;
+                let gravity = new THREE.Vector3(0, -9.81, 0);
+                let isStationary = true;
+                let stationaryCount = 0;
+                let accHistory = []; // Magnitude history for stationary detection
+
+                // Color LUT: height-based gradient
+                function heightToColor(y, minY, maxY) {
+                    const range = maxY - minY;
+                    if (range === 0) return { r: 0.13, g: 0.83, b: 0.93 };
+
+                    let t = (y - minY) / range;
+                    t = Math.max(0, Math.min(1, t));
+
+                    let r, g, b;
+                    if (t < 0.25) {
+                        const s = t / 0.25;
+                        r = 0.23 * (1 - s) + 0.13 * s;
+                        g = 0.51 * (1 - s) + 0.83 * s;
+                        b = 0.96 * (1 - s) + 0.93 * s;
+                    } else if (t < 0.5) {
+                        const s = (t - 0.25) / 0.25;
+                        r = 0.13 * (1 - s) + 0.20 * s;
+                        g = 0.83 * (1 - s) + 0.83 * s;
+                        b = 0.93 * (1 - s) + 0.60 * s;
+                    } else if (t < 0.75) {
+                        const s = (t - 0.5) / 0.25;
+                        r = 0.20 * (1 - s) + 0.98 * s;
+                        g = 0.83 * (1 - s) + 0.75 * s;
+                        b = 0.60 * (1 - s) + 0.15 * s;
+                    } else {
+                        const s = (t - 0.75) / 0.25;
+                        r = 0.98 * (1 - s) + 0.94 * s;
+                        g = 0.75 * (1 - s) + 0.27 * s;
+                        b = 0.15 * (1 - s) + 0.27 * s;
+                    }
+                    return { r, g, b };
+                }
+
+                function addPointsFromScans(scanArray, currentDangerPoints) {
+                    if (scanArray.length === 0) return;
+                    const posAttr = geometry.getAttribute('position');
+                    const colAttr = geometry.getAttribute('color');
+                    const flipX = document.getElementById('check-flip-x').checked ? -1 : 1;
+                    const flipZ = document.getElementById('check-flip-z').checked ? -1 : 1;
+                    const flipY = document.getElementById('check-flip-y').checked ? -1 : 1;
+                    const swapXY = document.getElementById('check-swap-xy').checked;
+                    const useFilter = document.getElementById('check-filter').checked;
+
+                    let totalNewPoints = 0;
+                    scanArray.forEach(s => totalNewPoints += s.length);
+                    let writeIdx = currentPointCount;
+                    if (currentPointCount + totalNewPoints > MAX_POINTS) {
+                        const overflow = (currentPointCount + totalNewPoints) - MAX_POINTS;
+                        positions.copyWithin(0, overflow * 3);
+                        colors.copyWithin(0, overflow * 3);
+                        writeIdx = MAX_POINTS - totalNewPoints;
+                        currentPointCount = writeIdx;
+                    }
+
+
+                    scanArray.forEach(points => {
+                        points.forEach(pt => {
+                            // Distance Filter
+                            if (useFilter) {
+                                const dist = Math.sqrt(pt[0] ** 2 + pt[1] ** 2 + pt[2] ** 2);
+                                if (dist < 0.5 || dist > 25) return;
+                            }
+
+                            let lx = pt[0], ly = pt[1], lz = pt[2];
+                            if (swapXY) { let tmp = lx; lx = ly; ly = tmp; }
+
+                            let finalX = lx * flipX;
+                            let finalY = lz * flipY;
+                            let finalZ = ly * -1 * flipZ;
+
+                            // 1단계: 작업구역(Warehouse Area) 필터링
+                            if (warehouseEnabled) {
+                                const dx = finalX - warehouseOBB.centerX;
+                                const dz = finalZ - warehouseOBB.centerZ;
+                                const lx = dx * warehouseOBB.cosA - dz * warehouseOBB.sinA;
+                                const lz = dx * warehouseOBB.sinA + dz * warehouseOBB.cosA;
+
+                                if (lx < warehouseOBB.localMinX || lx > warehouseOBB.localMaxX ||
+                                    finalY < warehouseOBB.localMinY || finalY > warehouseOBB.localMaxY ||
+                                    lz < warehouseOBB.localMinZ || lz > warehouseOBB.localMaxZ) {
+                                    return; // 창고 밖이면 버림
+                                }
+                            }
+
+                            // 2단계: 위험구역(Danger Zone) 체크
+                            let isDanger = false;
+                            if (dangerEnabled) {
+                                const ddx = finalX - dangerOBB.centerX;
+                                const ddz = finalZ - dangerOBB.centerZ;
+                                const dlx = ddx * dangerOBB.cosA - ddz * dangerOBB.sinA;
+                                const dlz = ddx * dangerOBB.sinA + ddz * dangerOBB.cosA;
+
+                                if (dlx >= dangerOBB.localMinX && dlx <= dangerOBB.localMaxX &&
+                                    finalY >= dangerOBB.localMinY && finalY <= dangerOBB.localMaxY &&
+                                    dlz >= dangerOBB.localMinZ && dlz <= dangerOBB.localMaxZ) {
+                                    isDanger = true;
+                                }
+                            }
+
+                            const idx = writeIdx * 3;
+                            positions[idx] = finalX;
+                            positions[idx + 1] = finalY;
+                            positions[idx + 2] = finalZ;
+
+                            if (finalY < zMin) zMin = finalY;
+                            if (finalY > zMax) zMax = finalY;
+
+                            if (isDanger) {
+                                currentDangerPoints.push(new THREE.Vector3(finalX, finalY, finalZ));
+                                // 위험구역 포인트는 강렬한 빨간색으로 고정
+                                colors[idx] = 1.0;
+                                colors[idx + 1] = 0.0;
+                                colors[idx + 2] = 0.0;
+                            } else {
+                                const c = heightToColor(finalY, zMin, zMax);
+                                colors[idx] = c.r;
+                                colors[idx + 1] = c.g;
+                                colors[idx + 2] = c.b;
+                            }
+
+                            writeIdx++;
+                        });
+                    });
+
+                    currentPointCount = writeIdx;
+                }
+
+
+                function detectObjects(points, distThreshold) {
+                    if (points.length < MIN_CLUSTER_POINTS) return [];
+
+                    const clusters = [];
+                    const visited = new Uint8Array(points.length);
+
+                    for (let i = 0; i < points.length; i++) {
+                        if (visited[i]) continue;
+
+                        const cluster = [];
+                        const queue = [i];
+                        visited[i] = 1;
+
+                        while (queue.length > 0) {
+                            const idx = queue.shift();
+                            const p1 = points[idx];
+                            cluster.push(p1);
+
+                            for (let j = 0; j < points.length; j++) {
+                                if (visited[j]) continue;
+                                const p2 = points[j];
+                                const distSq = (p1.x - p2.x) ** 2 + (p1.y - p2.y) ** 2 + (p1.z - p2.z) ** 2;
+                                if (distSq < distThreshold ** 2) {
+                                    visited[j] = 1;
+                                    queue.push(j);
+                                }
+                            }
+                        }
+                        if (cluster.length >= MIN_CLUSTER_POINTS) clusters.push(cluster);
+                    }
+                    return clusters;
+                }
+
+                function updateObjectBoxes(clusters) {
+                    // Remove old boxes
+                    activeBoxes.forEach(box => { box.visible = false; dangerBoxPool.push(box); });
+                    activeBoxes = [];
+
+                    clusters.forEach((cluster, idx) => {
+                        let box;
+                        if (dangerBoxPool.length > 0) box = dangerBoxPool.pop();
+                        else {
+                            box = new THREE.Mesh(
+                                new THREE.BoxGeometry(1, 1, 1),
+                                new THREE.MeshBasicMaterial({ color: 0xff4444, wireframe: true, transparent: true, opacity: 0.8 })
+                            );
+                            scene.add(box);
+                        }
+
+                        // Transform points to DangerZone local coordinate system for accurate rotation
+                        let lMinX = Infinity, lMaxX = -Infinity;
+                        let lMinY = Infinity, lMaxY = -Infinity;
+                        let lMinZ = Infinity, lMaxZ = -Infinity;
+
+                        cluster.forEach(p => {
+                            const dx = p.x - dangerOBB.centerX;
+                            const dz = p.z - dangerOBB.centerZ;
+                            const lx = dx * dangerOBB.cosA - dz * dangerOBB.sinA;
+                            const lz = dx * dangerOBB.sinA + dz * dangerOBB.cosA;
+
+                            lMinX = Math.min(lMinX, lx);
+                            lMaxX = Math.max(lMaxX, lx);
+                            lMinY = Math.min(lMinY, p.y);
+                            lMaxY = Math.max(lMaxY, p.y);
+                            lMinZ = Math.min(lMinZ, lz);
+                            lMaxZ = Math.max(lMaxZ, lz);
+                        });
+
+                        // Calculate size and local center
+                        const localCX = (lMinX + lMaxX) / 2;
+                        const localCZ = (lMinZ + lMaxZ) / 2;
+                        const sizeX = Math.max(lMaxX - lMinX, 0.1);
+                        const sizeY = Math.max(lMaxY - lMinY, 0.1);
+                        const sizeZ = Math.max(lMaxZ - lMinZ, 0.1);
+
+                        // Transform local center back to world coordinates
+                        const angle = dangerOBB.angle;
+                        const worldCX = dangerOBB.centerX + localCX * Math.cos(angle) - localCZ * Math.sin(angle);
+                        const worldCZ = dangerOBB.centerZ + localCX * Math.sin(angle) + localCZ * Math.cos(angle);
+                        const worldCY = (lMinY + lMaxY) / 2;
+
+                        box.position.set(worldCX, worldCY, worldCZ);
+                        box.scale.set(sizeX, sizeY, sizeZ);
+                        box.rotation.set(0, -angle, 0); // Align box visually with the DangerZone
+                        box.visible = true;
+                        activeBoxes.push(box);
+                    });
+                    document.getElementById('danger-obj-count').textContent = clusters.length;
+
+                    const alarmHUD = document.getElementById('danger-obj-count');
+                    if (clusters.length > 0) {
+                        alarmHUD.classList.add('pulse-alert');
+                    } else {
+                        alarmHUD.classList.remove('pulse-alert');
+                    }
+                }
+
+                function clearPoints() {
+                    currentPointCount = 0;
+                    zMin = Infinity;
+                    zMax = -Infinity;
+                    geometry.setDrawRange(0, 0);
+                }
+
+                // =====================================================
+                // CAMERA UTILITIES
+                // =====================================================
+                function smoothCameraMove(newPos, newTarget, duration = 1200) {
+                    const startPos = camera.position.clone();
+                    const startTarget = controls.target.clone();
+
+                    // =====================================================
+                    // [구글 어스 스타일 '스윙' Arc 생성]
+                    // 수직으로 바로 떨어지는 게 아니라, 옆으로 크게 "휘감으면서"
+                    // 이동하는 궤적을 만듭니다.
+                    // =====================================================
+                    const midPoint = startPos.clone().lerp(newPos, 0.5);
+                    const startDist = startPos.length();
+                    const endDist = newPos.length();
+                    const maxDist = Math.max(startDist, endDist, 60);
+
+                    // 시작점과 끝점이 거의 정반대(수직 위/아래)인지 체크
+                    const dot = startPos.clone().normalize().dot(newPos.clone().normalize());
+                    let controlPoint;
+
+                    if (Math.abs(dot) > 0.92) {
+                        // 수직 반전 케이스 (탑 -> 바텀): 옆(Z축)으로 크게 궤적을 튕겨냄
+                        // 이렇게 하면 창고를 관통하지 않고 옆으로 "스윙"하며 내려갑니다.
+                        controlPoint = new THREE.Vector3(0, 0, maxDist * 1.8);
+                    } else {
+                        // 일반적인 케이스: 중간 지점을 바깥쪽으로 밀어냄
+                        controlPoint = midPoint.clone().normalize().multiplyScalar(maxDist * 1.6);
+                    }
+
+                    // 곡률이 너무 낮으면(원점에 너무 가까우면) 최소 높이/거리 보정
+                    if (controlPoint.length() < 40) controlPoint.set(0, 50, 0);
+
+                    // 이차 베지어 곡선 생성
+                    const curve = new THREE.QuadraticBezierCurve3(startPos, controlPoint, newPos);
+
+                    new TWEEN.Tween({ t: 0 })
+                        .to({ t: 1 }, duration)
+                        .easing(TWEEN.Easing.Quadratic.InOut)
+                        .onUpdate((obj) => {
+                            const pt = curve.getPoint(obj.t);
+                            camera.position.copy(pt);
+                            controls.target.lerpVectors(startTarget, newTarget, obj.t);
+                            controls.update();
+                        })
+                        .start();
+                }
+
+                // =====================================================
+                // SOCKET.IO
+                // =====================================================
+                const socket = io();
+                let batchesReceived = 0;
+
+                socket.on('connect', () => {
+                    document.getElementById('ws-dot').classList.remove('off');
+                    document.getElementById('ws-status').textContent = 'Connected';
+                    console.log('%c[3D] WebSocket Connected', 'color: #34d399; font-weight: bold;');
+                });
+
+                socket.on('disconnect', () => {
+                    document.getElementById('ws-dot').classList.add('off');
+                    document.getElementById('ws-status').textContent = 'Disconnected';
+                });
+
+                socket.on('mqtt_batch', (payload) => {
+                    const scans = payload.points_3d;
+                    if (scans && scans.length > 0) {
+                        scanHistory.push({ time: Date.now(), scans: scans });
+                        batchesReceived++;
+
+                        const nowTime = Date.now();
+                        scanHistory = scanHistory.filter(h => nowTime - h.time <= POINT_LIFETIME);
+
+                        currentPointCount = 0;
+                        let currentDangerPoints = [];
+                        scanHistory.forEach(h => {
+                            addPointsFromScans(h.scans, currentDangerPoints);
+                        });
+
+                        const posAttr = geometry.getAttribute('position');
+                        const colAttr = geometry.getAttribute('color');
+                        posAttr.needsUpdate = true;
+                        colAttr.needsUpdate = true;
+                        geometry.setDrawRange(0, currentPointCount);
+
+                        const distVal = document.getElementById('slider-cluster') ? parseFloat(document.getElementById('slider-cluster').value) : 0.25;
+                        if (dangerEnabled) updateObjectBoxes(detectObjects(currentDangerPoints, distVal));
+
+                        document.getElementById('total-points').textContent = currentPointCount.toLocaleString();
+                        document.getElementById('batch-count').textContent = batchesReceived;
+                        
+                        let ptsCount = 0;
+                        scans.forEach(s => ptsCount += s.length);
+                        document.getElementById('last-batch-pts').textContent = ptsCount.toLocaleString();
+                    }
+                });
+
+                // =====================================================
+                // BUTTONS & HUD TOGGLE
+                // =====================================================
+                document.getElementById('btn-toggle-hud').addEventListener('click', () => {
+                    const hud = document.getElementById('hud-container');
+                    hud.classList.toggle('collapsed');
+
+                    const btn = document.getElementById('btn-toggle-hud');
+                    if (hud.classList.contains('collapsed')) {
+                        btn.innerHTML = '&#9654;'; // 오른쪽 화살표
+                    } else {
+                        btn.innerHTML = '&#9664;'; // 왼쪽 화살표
+                    }
+                });
+
+                document.getElementById('btn-clear').addEventListener('click', () => {
+                    clearPoints();
+                    batchesReceived = 0;
+                    document.getElementById('total-points').textContent = '0';
+                    document.getElementById('batch-count').textContent = '0';
+                    document.getElementById('last-batch-pts').textContent = '0';
+                });
+
+                // =====================================================
+                // WAREHOUSE AREA & DANGER ZONE BUTTONS
+                // =====================================================
+                document.getElementById('btn-set-warehouse').addEventListener('click', () => {
+                    warehousePoints = [];
+                    warehouseMarkers.forEach(m => scene.remove(m));
+                    warehouseMarkers = [];
+                    warehouseLine.visible = false;
+                    warehouseEnabled = false;
+
+                    warehouseSelecting = true;
+                    dangerSelecting = false;
+
+                    warehouseSavedCameraState = { position: camera.position.clone(), target: controls.target.clone() };
+                    smoothCameraMove(new THREE.Vector3(0, 60, 0), new THREE.Vector3(0, 0, 0));
+
+                    controls.mouseButtons.LEFT = null;
+                    controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE;
+                    container.style.cursor = 'crosshair';
+
+                    let statusEl = document.getElementById('roi-status-text');
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = '#00ffff';
+                    statusEl.textContent = `탑-다운 시점: 바닥 그리드나 포인트클라우드를 클릭하세요 (0/8)`;
+                    console.log("[Warehouse] Started 8-Point Selection Mode");
+                });
+
+                document.getElementById('btn-clear-warehouse').addEventListener('click', () => {
+                    if (warehouseSelecting && warehouseSavedCameraState) {
+                        smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target);
+                        warehouseSavedCameraState = null;
+                    }
+                    warehouseSelecting = false;
+                    warehouseEnabled = false;
+                    warehouseLine.visible = false;
+                    warehouseMarkers.forEach(m => scene.remove(m));
+                    warehouseMarkers = [];
+                    document.getElementById('roi-status-text').style.display = 'none';
+                    controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+                    container.style.cursor = 'default';
+                });
+
+                document.getElementById('btn-set-danger').addEventListener('click', () => {
+                    if (!warehouseEnabled) {
+                        alert("위험구역을 설정하려면 먼저 [작업구역 설정]을 완료해야 합니다.");
+                        return;
+                    }
+                    dangerPoints = [];
+                    dangerMarkers.forEach(m => scene.remove(m));
+                    dangerMarkers = [];
+                    dangerLine.visible = false;
+                    dangerEnabled = false;
+
+                    dangerSelecting = true;
+                    warehouseSelecting = false;
+
+                    // 작업구역 박스 표면 활성화
+                    warehouseGuideMesh.visible = true;
+                    warehouseGuideMesh.material.opacity = 0.2;
+
+                    warehouseSavedCameraState = { position: camera.position.clone(), target: controls.target.clone() };
+                    smoothCameraMove(new THREE.Vector3(0, -60, 0), new THREE.Vector3(0, 0, 0));
+
+                    controls.mouseButtons.LEFT = null;
+                    controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE;
+
+                    let statusEl = document.getElementById('roi-status-text');
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = '#ef4444';
+                    statusEl.textContent = `창고 바닥면(또는 면)을 클릭한 채로 드래그하여 위험구역 확장...`;
+                    console.log("[DangerZone] Started Drag-on-Surface Mode");
+                });
+
+                document.getElementById('btn-clear-danger').addEventListener('click', () => {
+                    if (dangerSelecting && warehouseSavedCameraState) {
+                        smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target);
+                        warehouseSavedCameraState = null;
+                    }
+                    dangerSelecting = false;
+                    dangerEnabled = false;
+                    dangerLine.visible = false;
+                    warehouseGuideMesh.visible = false; // 가이드 숨김
+                    dangerMarkers.forEach(m => scene.remove(m));
+                    dangerMarkers = [];
+                    document.getElementById('roi-status-text').style.display = 'none';
+                    controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+                    container.style.cursor = 'default';
+                });
+
+                document.getElementById('btn-top').addEventListener('click', () => {
+                    camera.position.set(0, 60, 0);
+                    camera.lookAt(0, 0, 0);
+                    controls.target.set(0, 0, 0);
+                });
+
+                document.getElementById('btn-reset-cam').addEventListener('click', () => {
+                    camera.position.set(0, 20, 40);
+                    camera.lookAt(0, 0, -20);
+                    controls.target.set(0, 0, -20);
+                });
+
+
+                // =====================================================
+                // KEYBOARD CAMERA CONTROLS
+                // =====================================================
+                const keys = { w: false, a: false, s: false, d: false, q: false, e: false };
+                window.addEventListener('keydown', (e) => {
+                    const k = e.key.toLowerCase();
+                    if (keys.hasOwnProperty(k)) keys[k] = true;
+                });
+                window.addEventListener('keyup', (e) => {
+                    const k = e.key.toLowerCase();
+                    if (keys.hasOwnProperty(k)) keys[k] = false;
+                });
+
+                function updateCameraMovement() {
+                    const speed = 0.15; // 키보드 이동 속도 (적절히 조절)
+                    const moveVec = new THREE.Vector3();
+                    const forward = new THREE.Vector3();
+                    const right = new THREE.Vector3();
+
+                    // 현재 카메라가 바라보는 평행(x-z) 방향 계산
+                    camera.getWorldDirection(forward);
+                    forward.y = 0;
+                    if (forward.lengthSq() > 0) forward.normalize();
+
+                    // 오른쪽 방향
+                    right.crossVectors(forward, camera.up).normalize();
+
+                    if (keys.w) moveVec.add(forward);
+                    if (keys.s) moveVec.sub(forward);
+                    if (keys.d) moveVec.add(right);
+                    if (keys.a) moveVec.sub(right);
+                    if (keys.q) moveVec.y += 1; // 위로
+                    if (keys.e) moveVec.y -= 1; // 아래로
+
+                    if (moveVec.lengthSq() > 0) {
+                        moveVec.normalize().multiplyScalar(speed);
+                        camera.position.add(moveVec);
+
+                        // 현재 시점 기준으로 회전(제자리 둘러보기)하도록 Target을 카메라 바로 앞 0.5미터로 설정
+                        const dir = new THREE.Vector3();
+                        camera.getWorldDirection(dir);
+                        controls.target.copy(camera.position).add(dir.multiplyScalar(0.5));
+                    }
+                }
+
+                // =====================================================
+                // ANIMATION LOOP
+                // =====================================================
+                let frameCount = 0;
+                let lastFpsTime = performance.now();
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    TWEEN.update(); // 애니메이션 업데이트
+                    updateCameraMovement(); // 키보드 이동 적용
                     controls.update();
-                })
-                .start();
-        }
+                    renderer.render(scene, camera);
 
-        // =====================================================
-        // SOCKET.IO
-        // =====================================================
-        const socket = io();
-        let batchesReceived = 0;
+                    // FPS counter
+                    frameCount++;
+                    const now = performance.now();
+                    if (now - lastFpsTime >= 1000) {
+                        document.getElementById('fps').textContent = frameCount;
+                        frameCount = 0;
+                        lastFpsTime = now;
+                    }
+                }
+                animate();
 
-        socket.on('connect', () => {
-            document.getElementById('ws-dot').classList.remove('off');
-            document.getElementById('ws-status').textContent = 'Connected';
-            console.log('%c[3D] WebSocket Connected', 'color: #34d399; font-weight: bold;');
-        });
-
-        socket.on('disconnect', () => {
-            document.getElementById('ws-dot').classList.add('off');
-            document.getElementById('ws-status').textContent = 'Disconnected';
-        });
-
-        socket.on('mqtt_batch', (payload) => {
-            const scans = payload.points_3d;
-            if (scans && scans.length > 0) {
-                addPointsFromScans(scans);
-                batchesReceived++;
-
-                document.getElementById('total-points').textContent = currentPointCount.toLocaleString();
-                document.getElementById('batch-count').textContent = batchesReceived;
-                
-                let ptsCount = 0;
-                scans.forEach(s => ptsCount += s.length);
-                document.getElementById('last-batch-pts').textContent = ptsCount.toLocaleString();
-            }
-        });
-
-        // =====================================================
-        // BUTTONS & HUD TOGGLE
-        // =====================================================
-        document.getElementById('btn-toggle-hud').addEventListener('click', () => {
-            const hud = document.getElementById('hud-container');
-            hud.classList.toggle('collapsed');
-            
-            const btn = document.getElementById('btn-toggle-hud');
-            if (hud.classList.contains('collapsed')) {
-                btn.innerHTML = '&#9654;'; // 오른쪽 화살표
-            } else {
-                btn.innerHTML = '&#9664;'; // 왼쪽 화살표
-            }
-        });
-
-        document.getElementById('btn-clear').addEventListener('click', () => {
-            clearPoints();
-            batchesReceived = 0;
-            document.getElementById('total-points').textContent = '0';
-            document.getElementById('batch-count').textContent = '0';
-            document.getElementById('last-batch-pts').textContent = '0';
-        });
-
-        // =====================================================
-        // WAREHOUSE AREA & DANGER ZONE BUTTONS
-        // =====================================================
-        document.getElementById('btn-set-warehouse').addEventListener('click', () => {
-            warehousePoints = [];
-            warehouseMarkers.forEach(m => scene.remove(m));
-            warehouseMarkers = [];
-            warehouseLine.visible = false;
-            warehouseEnabled = false;
-
-            warehouseSelecting = true;
-            dangerSelecting = false;
-            
-            warehouseSavedCameraState = { position: camera.position.clone(), target: controls.target.clone() };
-            smoothCameraMove(new THREE.Vector3(0, 60, 0), new THREE.Vector3(0, 0, 0));
-
-            controls.mouseButtons.LEFT = null;
-            controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE;
-            container.style.cursor = 'crosshair';
-            
-            let statusEl = document.getElementById('roi-status-text');
-            statusEl.style.display = 'block';
-            statusEl.style.color = '#00ffff';
-            statusEl.textContent = `탑-다운 시점: 바닥 그리드나 포인트클라우드를 클릭하세요 (0/8)`;
-            console.log("[Warehouse] Started 8-Point Selection Mode");
-        });
-
-        document.getElementById('btn-clear-warehouse').addEventListener('click', () => {
-            if (warehouseSelecting && warehouseSavedCameraState) {
-                smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target);
-                warehouseSavedCameraState = null;
-            }
-            warehouseSelecting = false;
-            warehouseEnabled = false;
-            warehouseLine.visible = false;
-            warehouseMarkers.forEach(m => scene.remove(m));
-            warehouseMarkers = [];
-            document.getElementById('roi-status-text').style.display = 'none';
-            controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
-            container.style.cursor = 'default';
-        });
-
-        document.getElementById('btn-set-danger').addEventListener('click', () => {
-            if (!warehouseEnabled) {
-                alert("위험구역을 설정하려면 먼저 [작업구역 설정]을 완료해야 합니다.");
-                return;
-            }
-            dangerPoints = [];
-            dangerMarkers.forEach(m => scene.remove(m));
-            dangerMarkers = [];
-            dangerLine.visible = false;
-            dangerEnabled = false;
-
-            dangerSelecting = true;
-            warehouseSelecting = false;
-            
-            // 작업구역 박스 표면 활성화
-            warehouseGuideMesh.visible = true;
-            warehouseGuideMesh.material.opacity = 0.2;
-
-            warehouseSavedCameraState = { position: camera.position.clone(), target: controls.target.clone() };
-            smoothCameraMove(new THREE.Vector3(0, -60, 0), new THREE.Vector3(0, 0, 0));
-
-            controls.mouseButtons.LEFT = null;
-            controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE;
-            
-            let statusEl = document.getElementById('roi-status-text');
-            statusEl.style.display = 'block';
-            statusEl.style.color = '#ef4444';
-            statusEl.textContent = `창고 바닥면(또는 면)을 클릭한 채로 드래그하여 위험구역 확장...`;
-            console.log("[DangerZone] Started Drag-on-Surface Mode");
-        });
-
-        document.getElementById('btn-clear-danger').addEventListener('click', () => {
-            if (dangerSelecting && warehouseSavedCameraState) {
-                smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target);
-                warehouseSavedCameraState = null;
-            }
-            dangerSelecting = false;
-            dangerEnabled = false;
-            dangerLine.visible = false;
-            warehouseGuideMesh.visible = false; // 가이드 숨김
-            dangerMarkers.forEach(m => scene.remove(m));
-            dangerMarkers = [];
-            document.getElementById('roi-status-text').style.display = 'none';
-            controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
-            container.style.cursor = 'default';
-        });
-
-        document.getElementById('btn-top').addEventListener('click', () => {
-            camera.position.set(0, 60, 0);
-            camera.lookAt(0, 0, 0);
-            controls.target.set(0, 0, 0);
-        });
-
-        document.getElementById('btn-reset-cam').addEventListener('click', () => {
-            camera.position.set(0, 20, 40);
-            camera.lookAt(0, 0, -20);
-            controls.target.set(0, 0, -20);
-        });
-
-
-        // =====================================================
-        // KEYBOARD CAMERA CONTROLS
-        // =====================================================
-        const keys = { w: false, a: false, s: false, d: false, q: false, e: false };
-        window.addEventListener('keydown', (e) => {
-            const k = e.key.toLowerCase();
-            if (keys.hasOwnProperty(k)) keys[k] = true;
-        });
-        window.addEventListener('keyup', (e) => {
-            const k = e.key.toLowerCase();
-            if (keys.hasOwnProperty(k)) keys[k] = false;
-        });
-
-        function updateCameraMovement() {
-            const speed = 0.15; // 키보드 이동 속도 (적절히 조절)
-            const moveVec = new THREE.Vector3();
-            const forward = new THREE.Vector3();
-            const right = new THREE.Vector3();
-
-            // 현재 카메라가 바라보는 평행(x-z) 방향 계산
-            camera.getWorldDirection(forward);
-            forward.y = 0;
-            if (forward.lengthSq() > 0) forward.normalize();
-
-            // 오른쪽 방향
-            right.crossVectors(forward, camera.up).normalize();
-
-            if (keys.w) moveVec.add(forward);
-            if (keys.s) moveVec.sub(forward);
-            if (keys.d) moveVec.add(right);
-            if (keys.a) moveVec.sub(right);
-            if (keys.q) moveVec.y += 1; // 위로
-            if (keys.e) moveVec.y -= 1; // 아래로
-
-            if (moveVec.lengthSq() > 0) {
-                moveVec.normalize().multiplyScalar(speed);
-                camera.position.add(moveVec);
-                
-                // 현재 시점 기준으로 회전(제자리 둘러보기)하도록 Target을 카메라 바로 앞 0.5미터로 설정
-                const dir = new THREE.Vector3();
-                camera.getWorldDirection(dir);
-                controls.target.copy(camera.position).add(dir.multiplyScalar(0.5));
-            }
-        }
-
-        // =====================================================
-        // ANIMATION LOOP
-        // =====================================================
-        let frameCount = 0;
-        let lastFpsTime = performance.now();
-
-        function animate() {
-            requestAnimationFrame(animate);
-            TWEEN.update(); // 애니메이션 업데이트
-            updateCameraMovement(); // 키보드 이동 적용
-            controls.update();
-            renderer.render(scene, camera);
-
-            // FPS counter
-            frameCount++;
-            const now = performance.now();
-            if (now - lastFpsTime >= 1000) {
-                document.getElementById('fps').textContent = frameCount;
-                frameCount = 0;
-                lastFpsTime = now;
-            }
-        }
-        animate();
-
-        // Resize
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-    </script>
+                // Resize
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+            </script>
 
 </body>
+
 </html>

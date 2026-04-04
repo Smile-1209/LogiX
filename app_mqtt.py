@@ -10,9 +10,8 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = 'lidar_secret!'
 socketio = SocketIO(app, async_mode='threading', cors_allowed_origins="*")
 
-# --- 1초 배치 버퍼 (최근 N개만 유지) ---
-BATCH_INTERVAL = 1  # seconds
-MAX_PER_TYPE = 5    # 타입별 최근 5개만 웹에 전송
+BATCH_INTERVAL = 0.5
+MAX_PER_TYPE = 9999
 imu_buffer = []
 scan_buffer = []
 points_3d_buffer = []  # 3D 맵용: [pts_array, ...]

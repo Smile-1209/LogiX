@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
 {
   // 설정 변수
   std::string serial_port;
-  std::string broker_address; // 예: tcp://localhost:1883
+  std::string broker_address = "tcp://127.0.0.1:1883"; // 예: tcp://localhost:1883
 
   if (argc == 2)
   {
@@ -50,11 +50,6 @@ int main(int argc, char *argv[])
     std::cout << "usage: this_executable <serial_port> <broker_address>" << std::endl;
     std::cout << "Input Serial Port: ";
     std::cin >> serial_port;
-    std::cout << "Input Broker Address (e.g., 127.0.0.1:1883): ";
-    std::cin >> broker_address;
-    if (broker_address.find("tcp://") == std::string::npos) {
-        broker_address = "tcp://" + broker_address;
-    }
   }
 
   // 1. MQTT 클라이언트 초기화 및 연결
