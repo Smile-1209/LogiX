@@ -12,7 +12,7 @@
 
 # =============================================================================
 # Project: LiDAR_test
-# Configurations: 
+# Configurations: Debug
 # =============================================================================
 
 #############################################
@@ -20,6 +20,11 @@
 
 ninja_required_version = 1.5
 
+
+#############################################
+# Set configuration variable for custom commands.
+
+CONFIGURATION = Debug
 # =============================================================================
 # Include auxiliary files.
 
@@ -44,14 +49,13 @@ cmake_ninja_workdir = C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/
 
 build cmake_object_order_depends_target_LiDAR_test: phony || cmake_object_order_depends_target_paho-mqtt3a-static cmake_object_order_depends_target_paho-mqttpp3-static
 
-build CMakeFiles/LiDAR_test.dir/unlidar_publisher_mqtt.cpp.obj: CXX_COMPILER__LiDAR_test_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/unlidar_publisher_mqtt.cpp || cmake_object_order_depends_target_LiDAR_test
+build CMakeFiles/LiDAR_test.dir/unlidar_publisher_mqtt.cpp.obj: CXX_COMPILER__LiDAR_test_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/unlidar_publisher_mqtt.cpp || cmake_object_order_depends_target_LiDAR_test
+  CONFIG = Debug
   DEP_FILE = CMakeFiles\LiDAR_test.dir\unlidar_publisher_mqtt.cpp.obj.d
-  FLAGS = -std=gnu++14
+  FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
   INCLUDES = -I"C:/Program Files/unitree_lidar_sdk 1.0.10/include" -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src
   OBJECT_DIR = CMakeFiles\LiDAR_test.dir
   OBJECT_FILE_DIR = CMakeFiles\LiDAR_test.dir
-  TARGET_COMPILE_PDB = CMakeFiles\LiDAR_test.dir\
-  TARGET_PDB = LiDAR_test.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\LiDAR_test.dir
 
 
@@ -62,15 +66,16 @@ build CMakeFiles/LiDAR_test.dir/unlidar_publisher_mqtt.cpp.obj: CXX_COMPILER__Li
 #############################################
 # Link the executable LiDAR_test.exe
 
-build LiDAR_test.exe: CXX_EXECUTABLE_LINKER__LiDAR_test_ CMakeFiles/LiDAR_test.dir/unlidar_publisher_mqtt.cpp.obj | _deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a C$:/Program$ Files/unitree_lidar_sdk$ 1.0.10/lib/libunitree_lidar_sdk.a || _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a _deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a
+build LiDAR_test.exe: CXX_EXECUTABLE_LINKER__LiDAR_test_Debug CMakeFiles/LiDAR_test.dir/unlidar_publisher_mqtt.cpp.obj | _deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a C$:/Program$ Files/unitree_lidar_sdk$ 1.0.10/lib/libunitree_lidar_sdk.a || _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a _deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a
+  CONFIG = Debug
+  FLAGS = -g
   LINK_LIBRARIES = _deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a  _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a  "C:/Program Files/unitree_lidar_sdk 1.0.10/lib/libunitree_lidar_sdk.a"  -lws2_32  -lcrypt32  -lRpcRT4  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\LiDAR_test.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = CMakeFiles\LiDAR_test.dir\
   TARGET_FILE = LiDAR_test.exe
   TARGET_IMPLIB = libLiDAR_test.dll.a
-  TARGET_PDB = LiDAR_test.pdb
+  TARGET_PDB = LiDAR_test.exe.dbg
   TARGET_SUPPORT_DIR = CMakeFiles\LiDAR_test.dir
 
 
@@ -270,169 +275,154 @@ build _deps/paho-mqtt-cpp-build/install/strip: phony _deps/paho-mqtt-cpp-build/C
 
 build cmake_object_order_depends_target_paho-cpp-objs: phony || .
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/async_client.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/async_client.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/async_client.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/async_client.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\async_client.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/client.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/client.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/client.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/client.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\client.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/connect_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/connect_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/connect_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/connect_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\connect_options.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/create_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/create_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/create_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/create_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\create_options.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/disconnect_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/disconnect_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/disconnect_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/disconnect_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\disconnect_options.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/iclient_persistence.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/iclient_persistence.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/iclient_persistence.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/iclient_persistence.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\iclient_persistence.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/message.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/message.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/message.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/message.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\message.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/properties.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/properties.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/properties.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/properties.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\properties.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/response_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/response_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/response_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/response_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\response_options.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/ssl_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/ssl_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/ssl_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/ssl_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\ssl_options.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/string_collection.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/string_collection.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/string_collection.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/string_collection.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\string_collection.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/subscribe_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/subscribe_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/subscribe_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/subscribe_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\subscribe_options.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/token.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/token.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/token.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/token.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\token.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/topic.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/topic.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/topic.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/topic.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\topic.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
-build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/will_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/will_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/will_options.cpp.obj: CXX_COMPILER__paho-cpp-objs_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/will_options.cpp || cmake_object_order_depends_target_paho-cpp-objs
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTTPP_EXPORTS -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\will_options.cpp.obj.d
-  FLAGS = -std=c++11 -Wall -Wextra
+  FLAGS = -g -std=c++11 -fdiagnostics-color=always -Wall -Wextra
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/src
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-cpp-objs.dir
 
 
@@ -459,13 +449,14 @@ build cmake_object_order_depends_target_paho-mqttpp3-static: phony || cmake_obje
 #############################################
 # Link the static library _deps\paho-mqtt-cpp-build\src\libpaho-mqttpp3-static.a
 
-build _deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a: CXX_STATIC_LIBRARY_LINKER__paho-mqttpp3-static_ _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/async_client.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/client.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/connect_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/create_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/disconnect_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/iclient_persistence.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/message.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/properties.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/response_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/ssl_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/string_collection.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/subscribe_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/token.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/topic.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/will_options.cpp.obj || _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a _deps/paho-mqtt-cpp-build/src/paho-cpp-objs
+build _deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a: CXX_STATIC_LIBRARY_LINKER__paho-mqttpp3-static_Debug _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/async_client.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/client.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/connect_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/create_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/disconnect_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/iclient_persistence.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/message.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/properties.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/response_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/ssl_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/string_collection.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/subscribe_options.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/token.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/topic.cpp.obj _deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/will_options.cpp.obj || _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a _deps/paho-mqtt-cpp-build/src/paho-cpp-objs
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-mqttpp3-static.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-mqttpp3-static.dir\paho-mqttpp3-static.pdb
   TARGET_FILE = _deps\paho-mqtt-cpp-build\src\libpaho-mqttpp3-static.a
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\libpaho-mqttpp3-static.pdb
+  TARGET_PDB = paho-mqttpp3-static.a.dbg
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\CMakeFiles\paho-mqttpp3-static.dir
 
 
@@ -665,220 +656,220 @@ build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/install/strip: phony _
 
 build cmake_object_order_depends_target_common_obj_static: phony || .
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTTime.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTTime.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTTime.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTTime.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\MQTTTime.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolClient.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTProtocolClient.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolClient.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTProtocolClient.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\MQTTProtocolClient.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Clients.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Clients.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Clients.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Clients.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\Clients.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/utf-8.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/utf-8.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/utf-8.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/utf-8.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\utf-8.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacket.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTPacket.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacket.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTPacket.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\MQTTPacket.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacketOut.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTPacketOut.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacketOut.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTPacketOut.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\MQTTPacketOut.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Messages.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Messages.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Messages.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Messages.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\Messages.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Tree.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Tree.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Tree.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Tree.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\Tree.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Socket.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Socket.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Socket.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Socket.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\Socket.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Log.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Log.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Log.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Log.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\Log.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistence.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTPersistence.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistence.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTPersistence.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\MQTTPersistence.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Thread.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Thread.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Thread.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Thread.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\Thread.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolOut.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTProtocolOut.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolOut.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTProtocolOut.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\MQTTProtocolOut.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistenceDefault.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTPersistenceDefault.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistenceDefault.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTPersistenceDefault.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\MQTTPersistenceDefault.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SocketBuffer.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/SocketBuffer.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SocketBuffer.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/SocketBuffer.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\SocketBuffer.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/LinkedList.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/LinkedList.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/LinkedList.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/LinkedList.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\LinkedList.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProperties.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTProperties.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProperties.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTProperties.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\MQTTProperties.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTReasonCodes.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTReasonCodes.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTReasonCodes.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTReasonCodes.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\MQTTReasonCodes.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Base64.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Base64.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Base64.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Base64.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\Base64.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SHA1.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/SHA1.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SHA1.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/SHA1.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\SHA1.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/WebSocket.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/WebSocket.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/WebSocket.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/WebSocket.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\WebSocket.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Proxy.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Proxy.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Proxy.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Proxy.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\Proxy.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/StackTrace.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/StackTrace.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/StackTrace.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/StackTrace.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\StackTrace.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Heap.c.obj: C_COMPILER__common_obj_static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Heap.c || cmake_object_order_depends_target_common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Heap.c.obj: C_COMPILER__common_obj_static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Heap.c || cmake_object_order_depends_target_common_obj_static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\Heap.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir\
-  TARGET_PDB = ""
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\common_obj_static.dir
 
 
@@ -897,14 +888,14 @@ build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/common_obj_static:
 
 build cmake_object_order_depends_target_paho-mqtt3c-static: phony || cmake_object_order_depends_target_common_obj_static
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3c-static.dir/MQTTClient.c.obj: C_COMPILER__paho-mqtt3c-static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTClient.c || cmake_object_order_depends_target_paho-mqtt3c-static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3c-static.dir/MQTTClient.c.obj: C_COMPILER__paho-mqtt3c-static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTClient.c || cmake_object_order_depends_target_paho-mqtt3c-static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3c-static.dir\MQTTClient.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3c-static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3c-static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3c-static.dir\paho-mqtt3c-static.pdb
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libpaho-mqtt3c-static.pdb
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3c-static.dir
 
 
@@ -915,13 +906,14 @@ build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mq
 #############################################
 # Link the static library _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libpaho-mqtt3c-static.a
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3c-static.a: C_STATIC_LIBRARY_LINKER__paho-mqtt3c-static_ _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTTime.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolClient.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Clients.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/utf-8.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacketOut.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Messages.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Tree.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Socket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Log.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistence.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Thread.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolOut.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistenceDefault.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SocketBuffer.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/LinkedList.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProperties.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTReasonCodes.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Base64.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SHA1.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/WebSocket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Proxy.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/StackTrace.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Heap.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3c-static.dir/MQTTClient.c.obj || _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3c-static.a: C_STATIC_LIBRARY_LINKER__paho-mqtt3c-static_Debug _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTTime.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolClient.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Clients.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/utf-8.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacketOut.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Messages.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Tree.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Socket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Log.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistence.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Thread.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolOut.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistenceDefault.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SocketBuffer.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/LinkedList.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProperties.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTReasonCodes.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Base64.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SHA1.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/WebSocket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Proxy.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/StackTrace.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Heap.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3c-static.dir/MQTTClient.c.obj || _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/common_obj_static
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3c-static.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3c-static.dir\paho-mqtt3c-static.pdb
   TARGET_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libpaho-mqtt3c-static.a
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libpaho-mqtt3c-static.pdb
+  TARGET_PDB = paho-mqtt3c-static.a.dbg
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3c-static.dir
 
 # =============================================================================
@@ -933,24 +925,24 @@ build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3c-sta
 
 build cmake_object_order_depends_target_paho-mqtt3a-static: phony || cmake_object_order_depends_target_common_obj_static
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3a-static.dir/MQTTAsync.c.obj: C_COMPILER__paho-mqtt3a-static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTAsync.c || cmake_object_order_depends_target_paho-mqtt3a-static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3a-static.dir/MQTTAsync.c.obj: C_COMPILER__paho-mqtt3a-static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTAsync.c || cmake_object_order_depends_target_paho-mqtt3a-static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir\MQTTAsync.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir\paho-mqtt3a-static.pdb
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libpaho-mqtt3a-static.pdb
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3a-static.dir/MQTTAsyncUtils.c.obj: C_COMPILER__paho-mqtt3a-static_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTAsyncUtils.c || cmake_object_order_depends_target_paho-mqtt3a-static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3a-static.dir/MQTTAsyncUtils.c.obj: C_COMPILER__paho-mqtt3a-static_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/MQTTAsyncUtils.c || cmake_object_order_depends_target_paho-mqtt3a-static
+  CONFIG = Debug
   DEFINES = -DPAHO_MQTT_STATIC=1 -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir\MQTTAsyncUtils.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   INCLUDES = -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src -IC:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir\paho-mqtt3a-static.pdb
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libpaho-mqtt3a-static.pdb
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir
 
 
@@ -961,13 +953,14 @@ build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mq
 #############################################
 # Link the static library _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libpaho-mqtt3a-static.a
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a: C_STATIC_LIBRARY_LINKER__paho-mqtt3a-static_ _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTTime.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolClient.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Clients.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/utf-8.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacketOut.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Messages.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Tree.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Socket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Log.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistence.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Thread.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolOut.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistenceDefault.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SocketBuffer.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/LinkedList.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProperties.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTReasonCodes.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Base64.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SHA1.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/WebSocket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Proxy.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/StackTrace.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Heap.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3a-static.dir/MQTTAsync.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3a-static.dir/MQTTAsyncUtils.c.obj || _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/common_obj_static
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a: C_STATIC_LIBRARY_LINKER__paho-mqtt3a-static_Debug _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTTime.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolClient.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Clients.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/utf-8.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPacketOut.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Messages.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Tree.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Socket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Log.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistence.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Thread.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProtocolOut.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTPersistenceDefault.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SocketBuffer.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/LinkedList.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTProperties.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/MQTTReasonCodes.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Base64.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/SHA1.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/WebSocket.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Proxy.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/StackTrace.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/common_obj_static.dir/Heap.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3a-static.dir/MQTTAsync.c.obj _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/paho-mqtt3a-static.dir/MQTTAsyncUtils.c.obj || _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/common_obj_static
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir\paho-mqtt3a-static.pdb
   TARGET_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libpaho-mqtt3a-static.a
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libpaho-mqtt3a-static.pdb
+  TARGET_PDB = paho-mqtt3a-static.a.dbg
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\paho-mqtt3a-static.dir
 
 # =============================================================================
@@ -979,13 +972,13 @@ build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-sta
 
 build cmake_object_order_depends_target_Base64Test: phony || .
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Base64Test.dir/Base64.c.obj: C_COMPILER__Base64Test_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Base64.c || cmake_object_order_depends_target_Base64Test
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Base64Test.dir/Base64.c.obj: C_COMPILER__Base64Test_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/Base64.c || cmake_object_order_depends_target_Base64Test
+  CONFIG = Debug
   DEFINES = -DBASE64_TEST -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Base64Test.dir\Base64.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Base64Test.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Base64Test.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Base64Test.dir\
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\Base64Test.pdb
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Base64Test.dir
 
 
@@ -996,15 +989,16 @@ build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Base64T
 #############################################
 # Link the executable _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\Base64Test.exe
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/Base64Test.exe: C_EXECUTABLE_LINKER__Base64Test_ _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Base64Test.dir/Base64.c.obj
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/Base64Test.exe: C_EXECUTABLE_LINKER__Base64Test_Debug _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Base64Test.dir/Base64.c.obj
+  CONFIG = Debug
+  FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Base64Test.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Base64Test.dir\
   TARGET_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\Base64Test.exe
   TARGET_IMPLIB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libBase64Test.dll.a
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\Base64Test.pdb
+  TARGET_PDB = Base64Test.exe.dbg
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Base64Test.dir
 
 # =============================================================================
@@ -1016,13 +1010,13 @@ build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/Base64Test.exe: C_
 
 build cmake_object_order_depends_target_Sha1Test: phony || .
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Sha1Test.dir/SHA1.c.obj: C_COMPILER__Sha1Test_unscanned_ C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/SHA1.c || cmake_object_order_depends_target_Sha1Test
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Sha1Test.dir/SHA1.c.obj: C_COMPILER__Sha1Test_unscanned_Debug C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/SHA1.c || cmake_object_order_depends_target_Sha1Test
+  CONFIG = Debug
   DEFINES = -DSHA1_TEST -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
   DEP_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Sha1Test.dir\SHA1.c.obj.d
+  FLAGS = -g -fdiagnostics-color=always
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Sha1Test.dir
   OBJECT_FILE_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Sha1Test.dir
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Sha1Test.dir\
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\Sha1Test.pdb
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Sha1Test.dir
 
 
@@ -1033,15 +1027,16 @@ build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Sha1Tes
 #############################################
 # Link the executable _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\Sha1Test.exe
 
-build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/Sha1Test.exe: C_EXECUTABLE_LINKER__Sha1Test_ _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Sha1Test.dir/SHA1.c.obj
+build _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/Sha1Test.exe: C_EXECUTABLE_LINKER__Sha1Test_Debug _deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/CMakeFiles/Sha1Test.dir/SHA1.c.obj
+  CONFIG = Debug
+  FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Sha1Test.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Sha1Test.dir\
   TARGET_FILE = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\Sha1Test.exe
   TARGET_IMPLIB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\libSha1Test.dll.a
-  TARGET_PDB = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\Sha1Test.pdb
+  TARGET_PDB = Sha1Test.exe.dbg
   TARGET_SUPPORT_DIR = _deps\paho-mqtt-cpp-build\src\externals\paho-mqtt-c\src\CMakeFiles\Sha1Test.dir
 
 
@@ -1409,14 +1404,14 @@ build _deps/paho-mqtt-cpp-build/src/mqtt/all: phony
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/mqtt/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/cmake/cmake_install.cmake: RERUN_CMAKE | C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCCompilerABI.c C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCXXCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCompilerIdDetection.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerSupport.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineRCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakePackageConfigHelpers.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeParseImplicitLinkInfo.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeParseLibraryArchitecture.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeRCCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystem.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeTestCXXCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeTestCompilerCommon.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeTestRCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CPack.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CPackComponent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCXXCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCXXSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckIncludeFile.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckLibraryExists.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-CXX-CXXImportStd.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-FindBinUtils.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/TI-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/ExternalProject/shared_internal_commands.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FetchContent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FetchContent/CMakeLists.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindGit.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindPackageMessage.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindThreads.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/GNUInstallDirs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/GenerateExportHeader.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeInspectCLinker.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeInspectCXXLinker.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckFlagCommonConfig.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/FeatureTesting.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-Determine-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/WindowsPaths.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/WriteBasicConfigVersionFile.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Templates/CPackConfig.cmake.in C$:/Users/USER/Desktop/26.1/LiDAR_test/CMakeLists.txt CMakeCache.txt CMakeFiles/4.2.2/CMakeCCompiler.cmake CMakeFiles/4.2.2/CMakeCXXCompiler.cmake CMakeFiles/4.2.2/CMakeRCCompiler.cmake CMakeFiles/4.2.2/CMakeSystem.cmake _deps/paho-mqtt-cpp-src/CMakeLists.txt _deps/paho-mqtt-cpp-src/cmake/CMakeLists.txt _deps/paho-mqtt-cpp-src/cmake/FindPahoMqttC.cmake _deps/paho-mqtt-cpp-src/cmake/PahoMqttCppConfig.cmake.in _deps/paho-mqtt-cpp-src/src/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/VersionInfo.h.in _deps/paho-mqtt-cpp-src/src/mqtt/CMakeLists.txt
+build build.ninja C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/mqtt/cmake_install.cmake C$:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/cmake/cmake_install.cmake: RERUN_CMAKE | C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakePackageConfigHelpers.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CPack.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CPackComponent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCXXCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCXXSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckIncludeFile.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckLibraryExists.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/ExternalProject/shared_internal_commands.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FetchContent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FetchContent/CMakeLists.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindGit.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindPackageMessage.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindThreads.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/GNUInstallDirs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/GenerateExportHeader.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckFlagCommonConfig.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/WindowsPaths.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/WriteBasicConfigVersionFile.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Templates/CPackConfig.cmake.in C$:/Users/USER/Desktop/26.1/LiDAR_test/CMakeLists.txt CMakeCache.txt CMakeFiles/4.2.2/CMakeCCompiler.cmake CMakeFiles/4.2.2/CMakeCXXCompiler.cmake CMakeFiles/4.2.2/CMakeRCCompiler.cmake CMakeFiles/4.2.2/CMakeSystem.cmake _deps/paho-mqtt-cpp-src/CMakeLists.txt _deps/paho-mqtt-cpp-src/cmake/CMakeLists.txt _deps/paho-mqtt-cpp-src/cmake/FindPahoMqttC.cmake _deps/paho-mqtt-cpp-src/cmake/PahoMqttCppConfig.cmake.in _deps/paho-mqtt-cpp-src/src/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/VersionInfo.h.in _deps/paho-mqtt-cpp-src/src/mqtt/CMakeLists.txt
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCCompilerABI.c C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCXXCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCompilerIdDetection.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCXXCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineCompilerSupport.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineRCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeDetermineSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeFindBinUtils.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakePackageConfigHelpers.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeParseImplicitLinkInfo.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeParseLibraryArchitecture.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeRCCompiler.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystem.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeTestCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeTestCXXCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeTestCompilerCommon.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeTestRCCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CPack.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CPackComponent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCXXCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCXXSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckIncludeFile.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckLibraryExists.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-CXX-CXXImportStd.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-FindBinUtils.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/TI-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/ExternalProject/shared_internal_commands.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FetchContent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FetchContent/CMakeLists.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindGit.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindPackageMessage.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindThreads.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/GNUInstallDirs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/GenerateExportHeader.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeInspectCLinker.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeInspectCXXLinker.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckFlagCommonConfig.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/FeatureTesting.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-Determine-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/WindowsPaths.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/WriteBasicConfigVersionFile.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Templates/CPackConfig.cmake.in C$:/Users/USER/Desktop/26.1/LiDAR_test/CMakeLists.txt CMakeCache.txt CMakeFiles/4.2.2/CMakeCCompiler.cmake CMakeFiles/4.2.2/CMakeCXXCompiler.cmake CMakeFiles/4.2.2/CMakeRCCompiler.cmake CMakeFiles/4.2.2/CMakeSystem.cmake _deps/paho-mqtt-cpp-src/CMakeLists.txt _deps/paho-mqtt-cpp-src/cmake/CMakeLists.txt _deps/paho-mqtt-cpp-src/cmake/FindPahoMqttC.cmake _deps/paho-mqtt-cpp-src/cmake/PahoMqttCppConfig.cmake.in _deps/paho-mqtt-cpp-src/src/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/VersionInfo.h.in _deps/paho-mqtt-cpp-src/src/mqtt/CMakeLists.txt: phony
+build C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakePackageConfigHelpers.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CPack.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CPackComponent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCXXCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCXXSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckIncludeFile.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckLibraryExists.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/CheckSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/ExternalProject/shared_internal_commands.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FetchContent.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FetchContent/CMakeLists.cmake.in C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindGit.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindPackageMessage.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/FindThreads.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/GNUInstallDirs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/GenerateExportHeader.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckCompilerFlag.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckFlagCommonConfig.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/Platform/WindowsPaths.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Modules/WriteBasicConfigVersionFile.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.1/bin/cmake/win/x64/share/cmake-4.2/Templates/CPackConfig.cmake.in C$:/Users/USER/Desktop/26.1/LiDAR_test/CMakeLists.txt CMakeCache.txt CMakeFiles/4.2.2/CMakeCCompiler.cmake CMakeFiles/4.2.2/CMakeCXXCompiler.cmake CMakeFiles/4.2.2/CMakeRCCompiler.cmake CMakeFiles/4.2.2/CMakeSystem.cmake _deps/paho-mqtt-cpp-src/CMakeLists.txt _deps/paho-mqtt-cpp-src/cmake/CMakeLists.txt _deps/paho-mqtt-cpp-src/cmake/FindPahoMqttC.cmake _deps/paho-mqtt-cpp-src/cmake/PahoMqttCppConfig.cmake.in _deps/paho-mqtt-cpp-src/src/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/CMakeLists.txt _deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/VersionInfo.h.in _deps/paho-mqtt-cpp-src/src/mqtt/CMakeLists.txt: phony
 
 
 #############################################

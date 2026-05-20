@@ -20,7 +20,7 @@ scan_count = 0
 buffer_lock = threading.Lock()
 
 def flush_buffer():
-    """1초마다 버퍼의 최근 메시지만 emit"""
+    """0.5초마다 버퍼의 최근 메시지만 emit"""
     global imu_count, scan_count
     while True:
         time.sleep(BATCH_INTERVAL)
@@ -31,15 +31,18 @@ def flush_buffer():
                 "imu_total": imu_count,
                 "scan_total": scan_count,
                 "points_3d": list(points_3d_buffer),
+                "rpi_sensors": latest_rpi_sensors,
+                "alert_active": alert_active,
+                "alert_reason_needed": alert_reason_needed,
             }
             imu_buffer.clear()
             scan_buffer.clear()
             points_3d_buffer.clear()
             imu_count = 0
             scan_count = 0
-        if payload["imu_total"] > 0 or payload["scan_total"] > 0:
+        if payload["scan_total"] > 0:
             socketio.emit('mqtt_batch', payload)
-            print(f"[Batch] IMU: {payload['imu_total']}개, SCAN: {payload['scan_total']}개 → 웹 전송")
+            print(f"[Batch] Emitted {payload['scan_total']} scans to Web")
 
 # 데몬 스레드로 실행 (서버 종료 시 자동 정리)
 flush_thread = threading.Thread(target=flush_buffer, daemon=True)
@@ -83,17 +86,40 @@ scanDataStr = "=dII" + 120 * "fffffI"
 scanDataSize = struct.calcsize(scanDataStr)
 
 # MQTT Settings
-BROKER_ADDRESS = "127.0.0.1"
+BROKER_ADDRESS = "192.168.137.134"
 PORT = 1883
+TOPIC_SENSORS = "rpi/sensors"
+TOPIC_ALERT = "rpi/alert"
+
+latest_rpi_sensors = None
+alert_active = False
+alert_reason_needed = False
 
 def on_connect(client, userdata, flags, rc):
     print(f"Connected to MQTT Broker with result code {rc}")
     client.subscribe("unilidar/imu")
     client.subscribe("unilidar/scan")
+    client.subscribe(TOPIC_SENSORS)
+    client.subscribe(TOPIC_ALERT)
 
 def on_message(client, userdata, msg):
+    global latest_rpi_sensors, alert_active, alert_reason_needed
     data = msg.payload
-    
+
+    # RPi 센서 데이터 처리 (JSON)
+    if msg.topic == TOPIC_SENSORS:
+        try:
+            latest_rpi_sensors = json.loads(data.decode())
+            print(f"[MQTT] Received RPi Sensors: {latest_rpi_sensors}")
+        except: pass
+        return
+
+    if msg.topic == TOPIC_ALERT:
+        val = data.decode()
+        if val == "START": alert_active = True
+        elif val == "STOP": alert_active = False; alert_reason_needed = True
+        return
+
     # 4 bytes for msgType, 4 bytes for length
     if len(data) < 8:
         return
@@ -170,6 +196,28 @@ def on_message(client, userdata, msg):
                 current_scan_pts.append([round(p.x, 3), round(p.y, 3), round(p.z, 3), round(p.intensity, 1)])
             
             points_3d_buffer.append(current_scan_pts)
+
+import os
+
+ROI_CONFIG_FILE = "roi_config.json"
+
+@app.route('/save_roi', methods=['POST'])
+def save_roi():
+    try:
+        from flask import request
+        data = request.json
+        with open(ROI_CONFIG_FILE, 'w') as f:
+            json.dump(data, f)
+        return {"status": "success"}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}, 500
+
+@app.route('/get_roi')
+def get_roi():
+    if os.path.exists(ROI_CONFIG_FILE):
+        with open(ROI_CONFIG_FILE, 'r') as f:
+            return json.load(f)
+    return {}
 
 @app.route('/')
 def index():

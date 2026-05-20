@@ -1,0 +1,26 @@
+"C:\Program Files\JetBrains\CLion 2026.1\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_MAKE_PROGRAM=C:/Program Files/JetBrains/CLion 2026.1/bin/ninja/win/x64/ninja.exe" -G Ninja -S C:\Users\USER\Desktop\26.1\LiDAR_test -B C:\Users\USER\Desktop\26.1\LiDAR_test\cmake-build-debug
+CMake Deprecation Warning at cmake-build-debug/_deps/paho-mqtt-cpp-src/CMakeLists.txt:28 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Deprecation Warning at cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/CMakeLists.txt:20 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- CMake version: 4.2.2
+-- CMake system name: Windows
+-- Timestamp is 2026-05-20T06:08:03Z
+-- Paho C: Bundled
+-- Configuring done (1.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug

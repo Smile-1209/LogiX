@@ -62,18 +62,18 @@ set_target_properties(PahoMqttCpp::paho-mqttpp3-static PROPERTIES
   INTERFACE_LINK_LIBRARIES "\$<LINK_ONLY:ws2_32>;PahoMqttCpp::paho-mqtt3a-static;Threads::Threads"
 )
 
-# Import target "PahoMqttCpp::paho-mqtt3a-static" for configuration ""
-set_property(TARGET PahoMqttCpp::paho-mqtt3a-static APPEND PROPERTY IMPORTED_CONFIGURATIONS NOCONFIG)
+# Import target "PahoMqttCpp::paho-mqtt3a-static" for configuration "Debug"
+set_property(TARGET PahoMqttCpp::paho-mqtt3a-static APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(PahoMqttCpp::paho-mqtt3a-static PROPERTIES
-  IMPORTED_LINK_INTERFACE_LANGUAGES_NOCONFIG "C"
-  IMPORTED_LOCATION_NOCONFIG "C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a"
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "C"
+  IMPORTED_LOCATION_DEBUG "C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a"
   )
 
-# Import target "PahoMqttCpp::paho-mqttpp3-static" for configuration ""
-set_property(TARGET PahoMqttCpp::paho-mqttpp3-static APPEND PROPERTY IMPORTED_CONFIGURATIONS NOCONFIG)
+# Import target "PahoMqttCpp::paho-mqttpp3-static" for configuration "Debug"
+set_property(TARGET PahoMqttCpp::paho-mqttpp3-static APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(PahoMqttCpp::paho-mqttpp3-static PROPERTIES
-  IMPORTED_LINK_INTERFACE_LANGUAGES_NOCONFIG "CXX"
-  IMPORTED_LOCATION_NOCONFIG "C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a"
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug/_deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a"
   )
 
 # This file does not depend on other imported targets which have

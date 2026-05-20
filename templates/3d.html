@@ -318,6 +318,10 @@
                     <div class="status-dot off" id="ws-dot"></div>
                     <div class="status-text" id="ws-status">Disconnected</div>
                 </div>
+                <div class="status-row">
+                    <div class="status-dot off" id="rpi-dot"></div>
+                    <div class="status-text" id="rpi-status">RPi Sensor: Disconnected</div>
+                </div>
                 <div class="hud-row">
                     <span class="hud-label">누적 포인트</span>
                     <span class="hud-value" id="total-points">0</span>
@@ -502,6 +506,56 @@
                 let currentPointCount = 0;
                 let zMin = Infinity, zMax = -Infinity;
 
+                function saveROI() {
+                    const data = {
+                        warehouseOBB,
+                        warehouseEnabled,
+                        dangerOBB,
+                        dangerEnabled
+                    };
+                    fetch('/save_roi', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                }
+
+                function loadROI() {
+                    fetch('/get_roi')
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.warehouseEnabled) {
+                                warehouseOBB = data.warehouseOBB;
+                                warehouseEnabled = true;
+                                const w = warehouseOBB.localMaxX - warehouseOBB.localMinX;
+                                const h = warehouseOBB.localMaxY - warehouseOBB.localMinY;
+                                const d = warehouseOBB.localMaxZ - warehouseOBB.localMinZ;
+                                warehouseLine.position.set(warehouseOBB.centerX, (warehouseOBB.localMinY + warehouseOBB.localMaxY) / 2, warehouseOBB.centerZ);
+                                warehouseLine.scale.set(w, h, d);
+                                warehouseLine.rotation.y = -warehouseOBB.angle;
+                                warehouseLine.visible = true;
+                                warehouseGuideMesh.position.copy(warehouseLine.position);
+                                warehouseGuideMesh.scale.copy(warehouseLine.scale);
+                                warehouseGuideMesh.rotation.copy(warehouseLine.rotation);
+                            }
+                            if (data.dangerEnabled) {
+                                dangerOBB = data.dangerOBB;
+                                dangerEnabled = true;
+                                const lAvgX = (dangerOBB.localMinX + dangerOBB.localMaxX) / 2;
+                                const lAvgZ = (dangerOBB.localMinZ + dangerOBB.localMaxZ) / 2;
+                                const angle = dangerOBB.angle;
+                                const worldCX = dangerOBB.centerX + lAvgX * Math.cos(angle) - lAvgZ * Math.sin(angle);
+                                const worldCZ = dangerOBB.centerZ + lAvgX * Math.sin(angle) + lAvgZ * Math.cos(angle);
+                                const worldCY = (dangerOBB.localMinY + dangerOBB.localMaxY) / 2;
+                                dangerLine.position.set(worldCX, worldCY, worldCZ);
+                                dangerLine.scale.set(dangerOBB.localMaxX - dangerOBB.localMinX, dangerOBB.localMaxY - dangerOBB.localMinY, dangerOBB.localMaxZ - dangerOBB.localMinZ);
+                                dangerLine.rotation.y = -angle;
+                                dangerLine.visible = true;
+                            }
+                        });
+                }
+                loadROI();
+
                 // =====================================================
                 // 8-Point ROI Selection
                 // =====================================================
@@ -604,6 +658,7 @@
                                 warehouseEnabled = true; warehouseSelecting = false; controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
                                 if (warehouseSavedCameraState) { smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target); warehouseSavedCameraState = null; }
                                 statusEl.textContent = '작업구역 설정 완료. 위험구역 2지점 클릭.'; statusEl.style.color = '#34d399'; clearPoints();
+                                saveROI();
                             }
                         }
                     } else if (dangerSelecting) {
@@ -632,6 +687,7 @@
                                 document.getElementById('roi-status-text').textContent = '위험구역 설정 완료.'; document.getElementById('roi-status-text').style.color = '#ef4444';
                                 if (warehouseSavedCameraState) { smoothCameraMove(warehouseSavedCameraState.position, warehouseSavedCameraState.target); warehouseSavedCameraState = null; }
                                 clearPoints();
+                                saveROI();
                             }
                         }
                     }
@@ -883,14 +939,6 @@
                         box.visible = true;
                         activeBoxes.push(box);
                     });
-                    document.getElementById('danger-obj-count').textContent = clusters.length;
-
-                    const alarmHUD = document.getElementById('danger-obj-count');
-                    if (clusters.length > 0) {
-                        alarmHUD.classList.add('pulse-alert');
-                    } else {
-                        alarmHUD.classList.remove('pulse-alert');
-                    }
                 }
 
                 function clearPoints() {
@@ -995,6 +1043,17 @@
                         let ptsCount = 0;
                         scans.forEach(s => ptsCount += s.length);
                         document.getElementById('last-batch-pts').textContent = ptsCount.toLocaleString();
+
+                        // RPi 센서 연결 상태 업데이트
+                        const rpiDot = document.getElementById('rpi-dot');
+                        const rpiStatus = document.getElementById('rpi-status');
+                        if (payload.rpi_sensors) {
+                            rpiDot.classList.remove('off');
+                            rpiStatus.textContent = 'RPi Sensor: Connected';
+                        } else {
+                            rpiDot.classList.add('off');
+                            rpiStatus.textContent = 'RPi Sensor: Disconnected';
+                        }
                     }
                 });
 
@@ -1061,6 +1120,7 @@
                     document.getElementById('roi-status-text').style.display = 'none';
                     controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
                     container.style.cursor = 'default';
+                    saveROI();
                 });
 
                 document.getElementById('btn-set-danger').addEventListener('click', () => {
@@ -1108,6 +1168,7 @@
                     document.getElementById('roi-status-text').style.display = 'none';
                     controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
                     container.style.cursor = 'default';
+                    saveROI();
                 });
 
                 document.getElementById('btn-top').addEventListener('click', () => {

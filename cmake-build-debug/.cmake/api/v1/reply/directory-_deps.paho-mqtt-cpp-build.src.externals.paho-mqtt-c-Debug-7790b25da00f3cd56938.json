@@ -1,0 +1,78 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"INSTALL"
+		],
+		"files" : 
+		[
+			"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 96,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 100,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "share/doc/paho-mqtt-cpp/samples",
+			"paths" : 
+			[
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/MQTTAsync_publish.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/MQTTAsync_publish_time.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/MQTTAsync_subscribe.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/MQTTClient_publish.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/MQTTClient_publish_async.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/MQTTClient_subscribe.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/paho_c_pub.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/paho_c_sub.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/paho_cs_pub.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/paho_cs_sub.c",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src/samples/pubsub_opts.c"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "share/doc/paho-mqtt-cpp",
+			"paths" : 
+			[
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/CONTRIBUTING.md",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/epl-v20",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/edl-v10",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/README.md",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/notice.html"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c",
+		"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c"
+	}
+}

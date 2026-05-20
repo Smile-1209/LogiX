@@ -1,0 +1,285 @@
+{
+	"archive" : {},
+	"artifacts" : 
+	[
+		{
+			"path" : "_deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"install",
+			"target_link_libraries",
+			"add_definitions",
+			"target_include_directories"
+		],
+		"files" : 
+		[
+			"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/CMakeLists.txt",
+			"cmake-build-debug/_deps/paho-mqtt-cpp-src/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 141,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 155,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 144,
+				"parent" : 0
+			},
+			{
+				"file" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 68,
+				"parent" : 4
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 148,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 3,
+			"id" : "paho-mqtt3a-static::@7504cd8f6cd2f063d279"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "Threads::Threads::@10a8fa6aa76852fbf0bc"
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"id" : "paho-cpp-objs::@10a8fa6aa76852fbf0bc"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "paho-mqtt3a-static::@7504cd8f6cd2f063d279"
+		}
+	],
+	"id" : "paho-mqttpp3-static::@10a8fa6aa76852fbf0bc",
+	"install" : 
+	{
+		"destinations" : 
+		[
+			{
+				"backtrace" : 2,
+				"path" : "lib"
+			}
+		],
+		"prefix" : 
+		{
+			"path" : "C:/Program Files (x86)/LiDAR_test"
+		}
+	},
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 3,
+			"id" : "paho-mqtt3a-static::@7504cd8f6cd2f063d279"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "Threads::Threads::@10a8fa6aa76852fbf0bc"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 3,
+			"fragment" : "ws2_32"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "paho-mqtt3a-static::@7504cd8f6cd2f063d279"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "Threads::Threads::@10a8fa6aa76852fbf0bc"
+		}
+	],
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 3,
+			"fragment" : "ws2_32"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "paho-mqtt3a-static::@7504cd8f6cd2f063d279"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "Threads::Threads::@10a8fa6aa76852fbf0bc"
+		}
+	],
+	"name" : "paho-mqttpp3-static",
+	"nameOnDisk" : "libpaho-mqttpp3-static.a",
+	"objectDependencies" : 
+	[
+		{
+			"backtrace" : 1,
+			"id" : "paho-cpp-objs::@10a8fa6aa76852fbf0bc"
+		}
+	],
+	"orderDependencies" : 
+	[
+		{
+			"id" : "paho-cpp-objs::@10a8fa6aa76852fbf0bc"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "_deps/paho-mqtt-cpp-build/src",
+		"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/src"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Object Libraries",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/async_client.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/client.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/connect_options.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/create_options.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/disconnect_options.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/iclient_persistence.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/message.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/properties.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/response_options.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/ssl_options.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/string_collection.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/subscribe_options.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/token.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/topic.cpp.obj",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/_deps/paho-mqtt-cpp-build/src/CMakeFiles/paho-cpp-objs.dir/will_options.cpp.obj",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "STATIC_LIBRARY"
+}

@@ -1,0 +1,287 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "Git::Git::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Git__Git-Debug-b09879b93845a8c7d2c3.json",
+					"name" : "Git::Git",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "Threads::Threads::@10a8fa6aa76852fbf0bc",
+					"jsonFile" : "target-Threads__Threads-Debug-92b00a082c84eab5ce4c.json",
+					"name" : "Threads::Threads",
+					"projectIndex" : 1
+				}
+			],
+			"directories" : 
+			[
+				{
+					"abstractTargetIndexes" : 
+					[
+						0
+					],
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-f6f22219c74102c3da70.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.14"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						1
+					]
+				},
+				{
+					"build" : "_deps/paho-mqtt-cpp-build",
+					"childIndexes" : 
+					[
+						2,
+						6
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-_deps.paho-mqtt-cpp-build-Debug-a2c56369d857e19cdb0e.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.5"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src"
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						1
+					],
+					"build" : "_deps/paho-mqtt-cpp-build/src",
+					"childIndexes" : 
+					[
+						3,
+						5
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-_deps.paho-mqtt-cpp-build.src-Debug-509a83b1004844d5f8fa.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.5"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/src",
+					"targetIndexes" : 
+					[
+						4,
+						7
+					]
+				},
+				{
+					"build" : "_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c",
+					"childIndexes" : 
+					[
+						4
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-_deps.paho-mqtt-cpp-build.src.externals.paho-mqtt-c-Debug-7790b25da00f3cd56938.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "2.8.12"
+					},
+					"parentIndex" : 2,
+					"projectIndex" : 2,
+					"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c"
+				},
+				{
+					"build" : "_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-_deps.paho-mqtt-cpp-build.src.externals.paho-mqtt-c.src-Debug-f69b7f61030b497a67ab.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "2.8.12"
+					},
+					"parentIndex" : 3,
+					"projectIndex" : 2,
+					"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/src/externals/paho-mqtt-c/src",
+					"targetIndexes" : 
+					[
+						0,
+						2,
+						3,
+						5,
+						6
+					]
+				},
+				{
+					"build" : "_deps/paho-mqtt-cpp-build/src/mqtt",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-_deps.paho-mqtt-cpp-build.src.mqtt-Debug-d74ad88940c6d7522e5b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.5"
+					},
+					"parentIndex" : 2,
+					"projectIndex" : 1,
+					"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt"
+				},
+				{
+					"build" : "_deps/paho-mqtt-cpp-build/cmake",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-_deps.paho-mqtt-cpp-build.cmake-Debug-9be3bc91ef93f28f1118.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.5"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/cmake"
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"abstractTargetIndexes" : 
+					[
+						0
+					],
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "LiDAR_test",
+					"targetIndexes" : 
+					[
+						1
+					]
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						1
+					],
+					"childIndexes" : 
+					[
+						2
+					],
+					"directoryIndexes" : 
+					[
+						1,
+						2,
+						5,
+						6
+					],
+					"name" : "paho-mqtt-cpp",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						4,
+						7
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						3,
+						4
+					],
+					"name" : "Eclipse Paho C",
+					"parentIndex" : 1,
+					"targetIndexes" : 
+					[
+						0,
+						2,
+						3,
+						5,
+						6
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 4,
+					"id" : "Base64Test::@7504cd8f6cd2f063d279",
+					"jsonFile" : "target-Base64Test-Debug-859731de5b47f6a3ad29.json",
+					"name" : "Base64Test",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "LiDAR_test::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-LiDAR_test-Debug-3d7fdde35189203ea6b3.json",
+					"name" : "LiDAR_test",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "Sha1Test::@7504cd8f6cd2f063d279",
+					"jsonFile" : "target-Sha1Test-Debug-5f711861d2d9ee9a6ff2.json",
+					"name" : "Sha1Test",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "common_obj_static::@7504cd8f6cd2f063d279",
+					"jsonFile" : "target-common_obj_static-Debug-9e172a25f770c934599c.json",
+					"name" : "common_obj_static",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "paho-cpp-objs::@10a8fa6aa76852fbf0bc",
+					"jsonFile" : "target-paho-cpp-objs-Debug-978f6d5c5cb2d4b7e36d.json",
+					"name" : "paho-cpp-objs",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "paho-mqtt3a-static::@7504cd8f6cd2f063d279",
+					"jsonFile" : "target-paho-mqtt3a-static-Debug-f8d41257b92aa0b53f2d.json",
+					"name" : "paho-mqtt3a-static",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "paho-mqtt3c-static::@7504cd8f6cd2f063d279",
+					"jsonFile" : "target-paho-mqtt3c-static-Debug-43b3a9aac57d94bbf581.json",
+					"name" : "paho-mqtt3c-static",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "paho-mqttpp3-static::@10a8fa6aa76852fbf0bc",
+					"jsonFile" : "target-paho-mqttpp3-static-Debug-5b684fd2503f554c51f5.json",
+					"name" : "paho-mqttpp3-static",
+					"projectIndex" : 1
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/USER/Desktop/26.1/LiDAR_test/cmake-build-debug",
+		"source" : "C:/Users/USER/Desktop/26.1/LiDAR_test"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	}
+}

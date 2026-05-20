@@ -1,0 +1,78 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install"
+		],
+		"files" : 
+		[
+			"cmake-build-debug/_deps/paho-mqtt-cpp-src/cmake/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 14,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 18,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "lib/cmake/PahoMqttCpp",
+			"exportName" : "PahoMqttCpp",
+			"exportTargets" : 
+			[
+				{
+					"id" : "paho-mqtt3a-static::@7504cd8f6cd2f063d279",
+					"index" : 5
+				},
+				{
+					"id" : "paho-mqttpp3-static::@10a8fa6aa76852fbf0bc",
+					"index" : 7
+				}
+			],
+			"paths" : 
+			[
+				"_deps/paho-mqtt-cpp-build/cmake/CMakeFiles/Export/2f8db2002028628991436abbf2d5035d/PahoMqttCppTargets.cmake"
+			],
+			"type" : "export"
+		},
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "lib/cmake/PahoMqttCpp",
+			"paths" : 
+			[
+				"cmake-build-debug/_deps/paho-mqtt-cpp-build/cmake/PahoMqttCppConfig.cmake",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/cmake/FindPahoMqttC.cmake",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-build/cmake/PahoMqttCppConfigVersion.cmake"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "_deps/paho-mqtt-cpp-build/cmake",
+		"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/cmake"
+	}
+}

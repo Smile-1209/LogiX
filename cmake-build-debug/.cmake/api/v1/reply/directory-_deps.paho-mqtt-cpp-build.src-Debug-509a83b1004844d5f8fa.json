@@ -1,0 +1,80 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install",
+			"find_package"
+		],
+		"files" : 
+		[
+			"cmake-build-debug/_deps/paho-mqtt-cpp-src/cmake/FindPahoMqttC.cmake",
+			"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 29,
+				"parent" : 0
+			},
+			{
+				"file" : 0,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 22,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 1,
+				"line" : 155,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 3,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"_deps/paho-mqtt-cpp-build/src/externals/paho-mqtt-c/src/libpaho-mqtt3a-static.a"
+			],
+			"targetId" : "paho-mqtt3a-static::@7504cd8f6cd2f063d279",
+			"targetIndex" : 5,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"_deps/paho-mqtt-cpp-build/src/libpaho-mqttpp3-static.a"
+			],
+			"targetId" : "paho-mqttpp3-static::@10a8fa6aa76852fbf0bc",
+			"targetIndex" : 7,
+			"type" : "target"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "_deps/paho-mqtt-cpp-build/src",
+		"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/src"
+	}
+}

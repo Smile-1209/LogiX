@@ -1,0 +1,74 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install"
+		],
+		"files" : 
+		[
+			"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 18,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "include/mqtt",
+			"paths" : 
+			[
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/async_client.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/buffer_ref.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/buffer_view.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/callback.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/client.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/connect_options.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/create_options.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/delivery_token.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/disconnect_options.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/exception.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/export.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/iaction_listener.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/iasync_client.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/iclient_persistence.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/message.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/platform.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/properties.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/response_options.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/server_response.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/ssl_options.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/string_collection.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/subscribe_options.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/thread_queue.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/token.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/topic.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/types.h",
+				"cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt/will_options.h"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "_deps/paho-mqtt-cpp-build/src/mqtt",
+		"source" : "cmake-build-debug/_deps/paho-mqtt-cpp-src/src/mqtt"
+	}
+}
